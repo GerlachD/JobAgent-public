@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JobAgent</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+:root{--bg:#f7f7f5;--panel:#fff;--side:#fbfbfa;--fg:#18181b;--fg2:#3f3f46;--muted:#71717a;--faint:#a1a1aa;--line:#ececea;--line2:#e1e1de;--hover:#f3f3f1;
+--accent:#0f766e;--accent-soft:#e6f4f1;--accent-fg:#fff;--warn:#be123c;--warn-soft:#fdecef;--amber:#b45309;--amber-soft:#fdf3e3;--blue:#1d4ed8;--blue-soft:#eaf0fe;--vio:#6d28d9;--vio-soft:#f1ebfd;
+--shadow:0 1px 2px rgba(0,0,0,.04);--shadow-lg:0 24px 60px rgba(0,0,0,.16);--r:12px;
+--sans:Inter,system-ui,-apple-system,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0b0c;--panel:#141416;--side:#101012;--fg:#f4f4f5;--fg2:#d4d4d8;--muted:#a1a1aa;--faint:#71717a;--line:#232326;--line2:#2e2e32;--hover:#1b1b1e;
+--accent:#2dd4bf;--accent-soft:#0f2b28;--accent-fg:#04201d;--warn:#fb7185;--warn-soft:#3a1219;--amber:#fbbf24;--amber-soft:#33260c;--blue:#93b4ff;--blue-soft:#17213b;--vio:#c4b5fd;--vio-soft:#251c3d;
+--shadow:none;--shadow-lg:0 24px 60px rgba(0,0,0,.6);color-scheme:dark}}
+*{box-sizing:border-box}
+/* clip, ne hidden: overflow-x:hidden dělá z body posuvný kontejner a sticky záhlaví pak ujíždí se stránkou */
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+[hidden]{display:none!important}
+/* rozvržení */
+.app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
+.side{position:fixed;left:0;top:0;bottom:0;width:236px;background:var(--side);border-right:1px solid var(--line);padding:18px 12px;display:flex;flex-direction:column;gap:2px;overflow-y:auto;z-index:20}
+.logo{display:flex;align-items:center;gap:10px;padding:2px 10px 18px;font-weight:700;font-size:15px;color:var(--fg)}
+.logo img{width:28px;height:28px;border-radius:8px}
+.sek{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);padding:16px 10px 6px}
+.side nav{display:flex;flex-direction:column;gap:2px}
+.side nav button{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;border:0;background:none;color:var(--fg2);font:500 14px var(--sans);cursor:pointer;text-align:left;width:100%;transition:background .12s}
+.side nav button:hover{background:var(--hover)}
+.side nav button svg{width:17px;height:17px;flex:none;color:var(--muted)}
+.side nav button[aria-selected="true"]{background:var(--panel);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.05),0 0 0 1px var(--line)}
+.side nav button[aria-selected="true"] svg{color:var(--accent)}
+.side nav .n{margin-left:auto;font:500 11px var(--mono);background:var(--amber-soft);color:var(--amber);padding:1px 7px;border-radius:99px}
+.side .pata{margin-top:auto;padding:12px 10px 2px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.obsah{grid-column:2;display:flex;flex-direction:column;min-width:0}
+.topbar{position:sticky;top:0;z-index:15;height:60px;display:flex;align-items:center;gap:12px;padding:0 clamp(14px,2.4vw,28px);border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px)}
+.crumb{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.crumb b{color:var(--fg);font-weight:600}
+.hledat{margin-left:auto;display:flex;align-items:center;gap:8px;width:min(340px,40vw);height:36px;border:1px solid var(--line2);border-radius:9px;background:var(--panel);padding:0 10px 0 12px;color:var(--faint)}
+.hledat input{border:0!important;outline:0;background:none;flex:1;min-width:0;padding:0!important;font:inherit;color:var(--fg)}
+.hledat:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.hledat kbd{font:500 11px var(--mono);border:1px solid var(--line2);border-radius:5px;padding:1px 5px;color:var(--muted)}
+button.b.menu-btn{display:none}
+main{padding:24px clamp(14px,2.4vw,28px) 60px;display:grid;gap:18px;align-content:start}
+.ph{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.ph h1{margin:0;font-size:22px;letter-spacing:-.01em;line-height:1.25}.ph p{margin:4px 0 0;color:var(--muted)}
+.ph .akce{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+/* tlačítka a pole */
+button.b{height:34px;padding:0 13px;border-radius:8px;border:1px solid var(--line2);background:var(--panel);color:var(--fg);font:500 13px var(--sans);cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;transition:background .12s,border-color .12s,transform .06s}
+button.b:hover{background:var(--hover)}button.b:active{transform:translateY(1px)}
+button.b:disabled{opacity:.5;cursor:default;transform:none}
+button.b.p{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}button.b.p:hover{filter:brightness(1.08)}
+button.b.tm{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+button.b.d{color:var(--warn)}button.b.d.on{background:var(--warn-soft);border-color:transparent}
+button.b.on{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.b.ikona{width:36px;height:36px;padding:0;justify-content:center}
+input[type=search],input[type=text],input[type=password],input[type=date],input[type=number],input[type=datetime-local],select,textarea{font:inherit;font-size:13.5px;padding:7px 11px;border:1px solid var(--line2);border-radius:8px;background:var(--panel);color:var(--fg)}
+input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);outline:0}
+input[type=search]{flex:1;min-width:180px}
+textarea{width:100%;min-height:260px;line-height:1.6;padding:12px 14px;border-radius:10px;resize:vertical}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.lnk{border:0;background:none;color:var(--muted);font:inherit;font-size:12px;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:2px}
+.lnk:hover{color:var(--fg)}
+.muted{color:var(--muted);font-size:13px}
+.empty{padding:18px;color:var(--muted);margin:0}
+/* přepínač filtrů */
+.seg{display:inline-flex;gap:2px;background:var(--hover);padding:3px;border-radius:9px;flex-wrap:wrap}
+.seg button{border:0;background:none;padding:5px 11px;border-radius:7px;color:var(--muted);font:500 13px var(--sans);cursor:pointer}
+.seg button.on{background:var(--panel);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.07)}
+.seg button i{font-style:normal;color:var(--faint);margin-left:4px;font-size:12px}
+/* panely */
+.box{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;min-width:0;box-shadow:var(--shadow)}
+.box h2{font-size:14px;margin:0;padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.box>details>summary{padding:14px 16px;cursor:pointer}
+.item{padding:11px 16px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.item:last-child{border-bottom:0}
+.item .grow{flex:1;min-width:200px}
+.detail{display:grid;gap:14px;padding:16px}
+.grid2{display:grid;grid-template-columns:1fr;gap:8px 12px;align-items:center}
+@media(min-width:760px){.grid2{grid-template-columns:110px 1fr}}
+/* KPI */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--shadow)}
+.cards .card span{font-size:12px;color:var(--muted);display:block}
+.cards .card b{display:block;font:600 26px var(--sans);letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:2px}
+.cards .card{order:0}.cards .card span{order:2}
+/* štítky */
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:500;padding:2px 9px;border-radius:99px;background:var(--hover);color:var(--fg2);white-space:nowrap;border:0}
+.chip::before{content:"";width:6px;height:6px;border-radius:99px;background:currentColor;opacity:.75}
+.s-odeslano{background:var(--blue-soft);color:var(--blue)}
+.s-prijato{background:var(--vio-soft);color:var(--vio)}
+.s-jednani,.s-feedback,.s-odpoved{background:var(--amber-soft);color:var(--amber)}
+.s-pohovor,.s-nabidka,.s-ukol{background:var(--accent-soft);color:var(--accent)}
+.s-zamitnuto,.s-bez_odpovedi{background:var(--warn-soft);color:var(--warn)}
+.tag{font:500 11px var(--mono);padding:1px 7px;border-radius:99px;background:var(--amber-soft);color:var(--amber);margin-right:4px;white-space:nowrap}
+.tag.w{background:var(--warn-soft);color:var(--warn)}
+.upoz{display:flex;gap:8px;align-items:flex-start;padding:9px 12px;border-radius:8px;font-size:13px;background:var(--amber-soft);color:var(--amber)}
+.upoz.chyba{background:var(--warn-soft);color:var(--warn)}.upoz::before{content:"!";flex:none;width:18px;height:18px;border-radius:99px;background:var(--amber);color:var(--panel);font:700 12px/18px var(--mono);text-align:center}.upoz.chyba::before{background:var(--warn)}
+.upoz-list{display:grid;gap:6px}
+button.chip.tagl{cursor:pointer;font-family:inherit}button.chip.tagl:hover{filter:brightness(.96);box-shadow:0 0 0 1px currentColor}
+/* kanban */
+.kanban{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;align-items:stretch}
+.kanban .col{flex:1 1 200px;min-width:170px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:120px;max-height:460px;overflow-y:auto;transition:background .15s,border-color .15s}
+.kanban .col.over{border-color:var(--accent);background:var(--accent-soft)}
+/* prázdný nebo sbalený sloupec je úzký proužek se svislým názvem; při tažení karty se rozšíří, ať je kam pustit */
+.kanban .col{transition:flex-basis .2s ease,min-width .2s ease,background .15s,border-color .15s}
+.kanban .col.uzky{flex:0 0 44px;min-width:44px;padding:12px 0;display:flex;justify-content:center;overflow:hidden}
+.kanban .col.uzky h3{writing-mode:vertical-rl;margin:0;white-space:nowrap;font-weight:500;color:var(--faint)}
+.kanban.tahani .col.uzky{flex-basis:110px;min-width:110px;border-style:dashed}
+.kanban .col.uzky.over{flex-basis:190px;min-width:190px}
+.kanban .col.uzky.over h3{color:var(--accent)}
+.kanban .col.sbaleny{cursor:pointer}.kanban .col.sbaleny h3{color:var(--muted)}.kanban .col.sbaleny:hover{border-color:var(--line2);background:var(--hover)}
+.col h3 .sbal{margin-left:auto;font-weight:500;font-size:11.5px;color:var(--muted)}
+.col h3{font-size:12px;color:var(--muted);margin:0 0 8px;font-weight:600;display:flex;gap:6px;align-items:center}
+.kanban .col .card{background:var(--panel);padding:10px 11px;margin-bottom:8px;cursor:grab;border-radius:10px;font-size:13px;transition:box-shadow .15s,transform .15s}
+.kanban .col .card:hover{box-shadow:0 4px 14px rgba(0,0,0,.08);transform:translateY(-1px)}
+.kanban .col .card.drag{opacity:.4}
+/* časová osa a maily */
+.tl{display:grid;gap:10px}
+.tl>div{border-left:2px solid var(--line);padding-left:12px}
+.tl .in{border-color:var(--amber)}.tl .out{border-color:var(--accent)}
+.tl .hd{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.mail{font-size:14px;line-height:1.6;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:6px;max-height:420px;overflow:auto}
+.mail p{margin:0 0 10px}.mail p:last-child{margin:0}
+.mail blockquote{margin:0 0 10px;padding:4px 10px;border-left:2px solid var(--line);color:var(--muted);font-size:13px}
+.mail .sig{color:var(--muted);font-size:13px;border-top:1px dashed var(--line);padding-top:8px}
+.zad{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:8px}
+.zad h4{margin:0;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.zad .t{white-space:pre-wrap;font-size:14px;line-height:1.55}
+pre.log{font:12px/1.4 var(--mono);white-space:pre-wrap;margin:0;padding:12px 14px;max-height:260px;overflow:auto;color:var(--muted)}
+/* kalendář */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.cal .dn{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:8px 10px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cal .d{min-height:108px;padding:6px 8px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:3px;min-width:0}
+.cal .d.mimo{opacity:.45}.cal .d.dnes{background:var(--accent-soft)}
+.cal .d .c{font:12px var(--mono);color:var(--muted)}
+.ev{font-size:12px;line-height:1.3;padding:3px 7px;border-radius:6px;border-left:3px solid var(--line);background:var(--bg);cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ev.pohovor{border-color:var(--accent)}.ev.ukol{border-color:var(--amber)}.ev.follow_up{border-color:var(--muted)}.ev.jine{border-color:var(--fg)}
+.ev.hotovo{opacity:.5;text-decoration:line-through}
+/* karty návrhů a firem */
+.leady{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:14px;align-items:stretch}
+.lead{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0;box-shadow:var(--shadow);animation:vjezd .28s ease-out both;transition:box-shadow .2s,transform .2s,opacity .3s,border-color .2s}
+.lead:hover{box-shadow:0 8px 24px rgba(0,0,0,.07)}
+.lead.pryc{opacity:0;transform:scale(.96)}
+/* agent na návrhu pracuje: šrafy jako na staveništi a pohyblivá páska nahoře */
+.stavba{position:relative;overflow:hidden;border-color:color-mix(in srgb,var(--amber) 50%,var(--line))!important;
+ background:repeating-linear-gradient(-45deg,color-mix(in srgb,var(--amber-soft) 75%,var(--panel)) 0 14px,var(--panel) 14px 28px)!important}
+.stavba::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(-45deg,#f5b301 0 10px,#1c1917 10px 20px);background-size:28.28px 100%;animation:pas 1.2s linear infinite;z-index:1}
+@keyframes pas{to{background-position:28.28px 0}}
+.lead.stavba:hover{box-shadow:var(--shadow)}
+.stitek-stavba{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:12px;color:var(--amber);background:var(--amber-soft);border:1px dashed var(--amber);border-radius:99px;padding:2px 10px;white-space:nowrap}
+.stitek-stavba .tocka{background:var(--amber);margin:0}
+.lead.stavba .vyb:disabled{opacity:.35;cursor:not-allowed}
+@media (prefers-reduced-motion:reduce){.stavba::before{animation:none}}
+/* editor mailu v popupu */
+.modal.editor .box{max-width:min(1180px,100%)}
+.modal.editor .box>h2{position:sticky;top:0;z-index:2;background:var(--panel)}
+.modal.editor .box.stavba>h2{background:transparent}
+.ed-hl .tit{display:flex;gap:10px;align-items:center;min-width:0;flex:1}
+.ed-hl .tit span.t{min-width:0}.ed-hl .tit small{display:block;font-weight:400;font-size:12.5px;color:var(--muted)}
+.modal.editor .editor-str{padding:16px}
+.modal.editor .editor-str>.ed-lev{display:grid;gap:14px;min-width:0}
+.modal.editor .editor-str textarea.telo{min-height:360px}
+.ed-prava{display:grid;gap:14px;min-width:0}
+.ed-prava h3{margin:0 0 6px;font-size:13px}
+.lead:has(.vyb:checked){border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.lead .hlava{display:flex;gap:10px;align-items:flex-start}
+.lead .hlava h3{flex:1;margin:0;font-size:14.5px;line-height:1.3;font-weight:600;min-width:0}
+.lead h3 .pozice{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:2px}
+.logo-f{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;font-weight:700;font-size:12.5px;color:#fff;flex:none;letter-spacing:.02em}
+.vyb{width:16px;height:16px;margin:10px 0 0;accent-color:var(--accent);flex:none;cursor:pointer}
+.skore{font:600 13px var(--mono);font-variant-numeric:tabular-nums;padding:3px 8px;border-radius:7px;background:var(--accent-soft);color:var(--accent);white-space:nowrap;flex:none}
+.skore.str{background:var(--amber-soft);color:var(--amber)}.skore.sl{background:var(--warn-soft);color:var(--warn)}
+.skore.odhad{opacity:.65}
+.lead .sumar{margin:0;font-size:13px;color:var(--fg2)}
+.lead .shoda{display:grid;gap:4px;font-size:12.5px}.lead .shoda>span{color:var(--muted);font-size:12px}
+.lead .shoda .plus::before{content:"+ ";color:var(--accent);font-weight:700}.lead .shoda .minus::before{content:"− ";color:var(--warn);font-weight:700}
+.lead .odkazy{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;font-weight:500;margin-top:auto;padding-top:2px}
+.lead .pata{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:10px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
+.lead .pata .vpravo{margin-left:auto;display:flex;gap:6px}
+.lead .pata .adresa{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
+/* hromadná lišta */
+.hrom{position:sticky;top:72px;z-index:10;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--fg);color:var(--bg);border-radius:12px;padding:9px 10px 9px 16px;box-shadow:0 10px 30px rgba(0,0,0,.16);animation:vjezd .2s ease-out}
+.hrom .muted{color:color-mix(in srgb,var(--bg) 60%,transparent)}
+.hrom button.b{background:color-mix(in srgb,var(--bg) 10%,var(--fg));border-color:color-mix(in srgb,var(--bg) 20%,var(--fg));color:var(--bg)}
+.hrom button.b.p{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.hrom button.b.d{color:#fda4af}
+.hrom .sp{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+/* editor návrhu */
+.editor-str{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:16px;align-items:start}
+.editor-str .pole{display:grid;grid-template-columns:70px 1fr;gap:8px;align-items:center;font-size:13px}
+.editor-str textarea.telo{min-height:420px}
+.pregen{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.pregen .pokyn{flex:1;min-width:200px}
+.dl{display:grid;grid-template-columns:96px 1fr;gap:9px 12px;padding:16px;font-size:13px;margin:0}.dl dt{color:var(--muted)}.dl dd{margin:0;min-width:0;overflow-wrap:anywhere}
+/* modální okna a panel */
+.modal{position:fixed;inset:0;background:rgba(9,9,11,.5);display:flex;align-items:flex-start;justify-content:center;padding:40px 16px;overflow-y:auto;z-index:50;animation:fade .15s}
+.modal .box{width:100%;max-width:min(980px,100%);margin:0;box-shadow:var(--shadow-lg);animation:rozbal .2s ease-out}
+.modal .x{margin-left:auto}
+.modal.drawer{justify-content:flex-end;padding:0;overflow:hidden}
+.modal.drawer>.box{max-width:min(560px,100%);height:100vh;border-radius:0;border-width:0 0 0 1px;overflow-y:auto;animation:zprava .22s ease-out}
+@keyframes zprava{from{transform:translateX(30px);opacity:.4}to{transform:none;opacity:1}}
+.login{max-width:380px;margin:12vh auto;display:grid;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
+.login h2{margin:0}
+/* zvonek */
+.zvonek{position:relative}
+.zvonek>button{border:1px solid var(--line2);background:var(--panel);color:var(--fg);width:36px;height:36px;border-radius:9px;cursor:pointer;display:grid;place-items:center}
+.zvonek>button:hover{background:var(--hover)}
+.zvonek .pocet{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--warn);color:#fff;font:600 10px/18px var(--mono);text-align:center;border:2px solid var(--bg)}
+.zvonek .pocet.nove{animation:pulz 1.6s ease-out 2}
+@keyframes pulz{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--warn) 55%,transparent)}100%{box-shadow:0 0 0 10px transparent}}
+.zvonek.zvoni>button svg{animation:kyv .8s ease-in-out}
+@keyframes kyv{0%,100%{transform:rotate(0)}20%{transform:rotate(14deg)}40%{transform:rotate(-12deg)}60%{transform:rotate(8deg)}80%{transform:rotate(-4deg)}}
+.panel-notif{position:absolute;right:0;top:46px;width:min(400px,calc(100vw - 24px));max-height:70vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-lg);z-index:40;transform-origin:top right;animation:rozbal .18s ease-out}
+.panel-notif h4{margin:0;padding:13px 16px;border-bottom:1px solid var(--line);font-size:14px;display:flex;justify-content:space-between;position:sticky;top:0;background:var(--panel)}
+.notif{display:flex;gap:10px;padding:11px 16px;border-bottom:1px solid var(--line);font-size:13px;cursor:pointer}
+.notif:hover{background:var(--hover)}
+.notif .ik{width:8px;height:8px;border-radius:99px;margin-top:6px;flex:none;background:var(--line2)}
+.notif.nova .ik{background:var(--accent)}.notif.chyba .ik{background:var(--warn)}
+.notif .kdy{color:var(--muted);font-size:12px}
+/* průběh hromadné akce */
+.prubeh{position:fixed;inset:0;background:rgba(9,9,11,.5);display:grid;place-items:center;z-index:60;padding:16px;animation:fade .15s}
+.prubeh .okno{background:var(--panel);border:1px solid var(--line);border-radius:16px;width:min(520px,100%);max-height:85vh;display:flex;flex-direction:column;box-shadow:var(--shadow-lg);animation:rozbal .2s ease-out}
+.prubeh .hl{padding:18px 20px 12px}.prubeh .hl b{font-size:16px}
+.lista{height:8px;background:var(--hover);border-radius:99px;overflow:hidden;margin-top:12px}
+.lista i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .35s ease}
+.lista.chyby i{background:linear-gradient(90deg,var(--accent),var(--amber))}
+.prubeh ul{list-style:none;margin:0;padding:0 20px;overflow:auto;flex:1}
+.prubeh li{display:flex;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px;animation:vjezd .2s ease-out}
+.prubeh li .st{width:18px;flex:none;text-align:center}.prubeh li.ok .st{color:var(--accent)}.prubeh li.ne .st{color:var(--warn)}
+.prubeh li .proc{color:var(--muted);display:block}
+.prubeh .pata{padding:12px 20px;display:flex;gap:8px;justify-content:flex-end;align-items:center;border-top:1px solid var(--line)}
+.prubeh .pata .muted{margin-right:auto}
+/* toast a animace */
+.toast{position:fixed;right:16px;bottom:16px;z-index:70;background:var(--fg);color:var(--bg);padding:11px 15px;border-radius:10px;opacity:0;pointer-events:none;max-width:380px;box-shadow:var(--shadow-lg);transform:translateY(10px);transition:opacity .2s,transform .2s}
+.toast.on{opacity:1;transform:none}.toast.chyba{background:var(--warn);color:#fff}
+.tocka{display:inline-block;width:8px;height:8px;border-radius:99px;background:var(--accent);margin-right:4px;animation:pulz2 1.2s ease-in-out infinite}
+@keyframes pulz2{50%{opacity:.25}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes vjezd{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes rozbal{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* mobil */
+@media(max-width:900px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ .obsah{grid-column:1}
+ .side{position:fixed;left:0;top:0;bottom:0;width:260px;transform:translateX(-100%);transition:transform .2s ease;box-shadow:var(--shadow-lg)}
+ .app.menu .side{transform:none}
+ button.b.menu-btn{display:inline-flex}
+ .hledat{width:auto;flex:1}.hledat kbd{display:none}
+ .crumb{display:none}
+ .editor-str{grid-template-columns:1fr}
+ .ed-hl .tit{flex-basis:100%}
+}
+@media(max-width:700px){
+ main{padding-top:16px;gap:14px}
+ .topbar .sber-txt{display:none}
+ .cards{grid-template-columns:repeat(2,1fr)}
+ .kanban{scroll-snap-type:x mandatory}
+ .kanban .col{scroll-snap-align:start;max-height:60vh}
+ .kanban .col:not(.uzky){flex:0 0 78vw}
+ .item .grow{min-width:100%}
+ .bar input[type=search],.bar input[type=text],.bar select{flex:1 1 100%}
+ .modal{padding:0}.modal .box{max-width:100%;min-height:100vh;border-radius:0}
+ .toast{left:12px;right:12px;max-width:none}
+ .cal{grid-template-columns:1fr}.cal .dn{display:none}.cal .d{min-height:0}.cal .d.prazdny{display:none}
+ .hrom{top:64px}
+}
+.cards .card{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+/* kanban přes celou šířku, ostatní boxy pod ním ve dvou sloupcích */
+.prehled-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.prehled-grid>.kan-box{grid-column:1/-1}
+.kan-box .kanban{padding:14px}
+@media(max-width:1100px){.prehled-grid{grid-template-columns:minmax(0,1fr)}}
+.cards .card span::first-letter{text-transform:uppercase}
+.lead .pata button.b{height:30px;padding:0 10px;font-size:12.5px}
+.lead .shoda .lnk{color:var(--blue);text-decoration:none;text-align:left;font-size:12.5px}
+.oriz{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+main>*{min-width:0}.item .grow{overflow-wrap:anywhere}
+.ikona svg{width:18px;height:18px}
+@media(max-width:700px){.ph .akce{margin-left:0;width:100%}.topbar{gap:8px}}
+.prehled-grid>.fu-box{grid-column:1/-1}.fu-box .item{gap:8px}.fu-box .fu-dat{width:auto}
+@media(max-width:760px){.fu-box .item{flex-wrap:wrap}}
+.chip.fm{cursor:pointer;border:0;font:inherit;font-size:11.5px;margin-left:6px}.fm-osobne{background:#e8f0ff;color:#1d4ed8}.fm-online{background:#e7f7ee;color:#15803d}.fm-x{background:transparent;color:var(--muted);outline:1px dashed currentColor}
+.b-odkaz{background:none;border:0;padding:0;margin-top:6px;color:var(--accent);font:inherit;font-size:13px;cursor:pointer}.b-odkaz:hover{text-decoration:underline}
+.mail-nahled .mail-telo{display:block;width:100%;height:min(70vh,900px);border:0;background:#fff;border-radius:0 0 var(--r) var(--r)}
+.mail-nahled .mail-text{margin:0;padding:20px;white-space:pre-wrap;font:14px/1.55 var(--sans);max-height:70vh;overflow:auto}
+.nf-nahled{margin-top:6px}.nf-nahled summary{cursor:pointer;color:var(--accent);font-size:13px}.nf-nahled p{margin:6px 0 0;padding:8px 10px;border-left:2px solid var(--line2);color:var(--fg2);white-space:pre-wrap;font-size:13px;line-height:1.5;max-width:80ch}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+<aside class="side" aria-label="Navigace">
+ <div class="logo"><img src="data:image/png;base64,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" alt="">JobAgent</div>
+ <nav role="tablist" aria-label="Sekce">
+  <button data-tab="prehled" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Přehled<span class="n" id="n-osl" hidden></span></button>
+  <button data-tab="navrhy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H5.2L4 17.2z"/><path d="M8 9h8M8 12h5"/></svg>Návrhy<span class="n" id="n-nav" hidden></span></button>
+  <button data-tab="firmy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l8-2v18M12 8l8 2v11M8 9v.01M8 13v.01M8 17v.01M16 13v.01M16 17v.01"/></svg>Firmy</button>
+  <button data-tab="kalendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Kalendář</button>
+  <div class="sek">Automatizace</div>
+  <button data-tab="sber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Sběr a úlohy</button>
+  <button data-tab="profil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profil a CV</button>
+ </nav>
+ <div class="pata"></div>
+</aside>
+<div class="obsah">
+ <div class="topbar">
+  <button class="b ikona menu-btn" id="menu-btn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <div class="crumb" id="crumb"></div>
+  <label class="hledat"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="globq" placeholder="Hledat firmu nebo pozici…" aria-label="Hledat firmu nebo pozici"><kbd>⌘K</kbd></label>
+  <div class="zvonek" id="zvonek"><button id="zv-btn" aria-label="Notifikace" aria-haspopup="true" aria-expanded="false" title="Co se stalo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button><span class="pocet" id="zv-n" hidden></span></div>
+  <button class="b tm" id="top-sber" title="Sběr inzerátů ze všech portálů a ARES, pak shoda, kontakty a návrhy">+ <span class="sber-txt">Spustit sběr</span></button>
+ </div>
+ <main id="main"></main>
+</div></div>
+<div class="modal" id="modal" hidden></div>
+<div class="toast" id="toast"></div>
+<script src="/nastaveni.js"></script>
+<script>
+const STAVY={odeslano:"Odesláno",prijato:"Přijato firmou",jednani:"V jednání",pohovor:"Pohovor",ukol:"Úkol / case study",feedback:"Čeká na feedback",nabidka:"Nabídka",zamitnuto:"Zamítnuto",bez_odpovedi:"Bez odpovědi"};
+const TYPY={pohovor:"Pohovor",ukol:"Úkol",follow_up:"Follow-up",jine:"Jiné"};
+const dny=t=>t?Math.floor((Date.now()-new Date(t.replace(" ","T")+(t.length<=19&&!/Z|\+/.test(t)?"Z":"")))/864e5):null;
+const FORMY={osobne:"osobně",online:"online"};
+// Forma, místo, odkaz a export jednoho termínu; tlačítka obsluhuje jeden posluchač na dokumentu.
+const terminInfo=t=>{if(!t.id)return"";const pohovor=t.typ==="pohovor";
+  return (pohovor?` <button class="chip fm fm-${t.forma||"x"}" data-tfm="${t.id}" data-tfv="${t.forma||""}" data-tlead="${t.osloveni_id||""}" title="Přepnout osobně / online">${t.forma?FORMY[t.forma]:"osobně / online?"}</button>`:"")
+  +(t.misto?` · <a href="https://mapy.cz/?q=${encodeURIComponent(t.misto)}" target="_blank" rel="noopener noreferrer">${esc(t.misto)}</a>`:"")
+  +(t.odkaz?` · <a href="${esc(bezpecny(t.odkaz))}" target="_blank" rel="noopener">připojit</a>`:"")
+  +(t.poznamka&&t.poznamka!==t.misto&&t.poznamka!==t.odkaz&&!(t.odkaz&&t.poznamka.includes(t.odkaz))?" · "+esc(t.poznamka):"")
+  +` · <button class="lnk" data-tics="${t.id}" style="padding:0">do kalendáře</button>`};
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("[data-tics],[data-tfm]");if(!b)return;e.preventDefault();e.stopPropagation();
+  try{if(b.dataset.tics){const r=await fetch(`/api/terminy/${b.dataset.tics}/ics`,{headers:{"Authorization":"Bearer "+token}});
+      if(!r.ok)throw new Error("Chyba "+r.status);const u=URL.createObjectURL(await r.blob());
+      const a=Object.assign(document.createElement("a"),{href:u,download:`pohovor-${b.dataset.tics}.ics`});document.body.append(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(u),5000);toast("Soubor .ics stažen, otevřete ho a událost se přidá do kalendáře");return}
+    const dal={"":"osobne",osobne:"online",online:"osobne"}[b.dataset.tfv];
+    let misto;if(dal==="osobne"){misto=prompt("Adresa pohovoru (nepovinné):",b.closest(".item,.muted")?.querySelector('a[href^="https://mapy.cz"]')?.textContent||"");if(misto===null)return}
+    await api(`/api/terminy/${b.dataset.tfm}`,{method:"POST",body:{forma:dal,misto:dal==="osobne"?misto:null}});toast(dal==="osobne"?"Pohovor je osobní":"Pohovor je online");
+    if(!MD.hidden&&b.dataset.tlead&&MD.contains(b))osloveniDetail(+b.dataset.tlead);else show()}catch(err){toast(err.message,true)}},true);
+const kdy=t=>{if(!t)return"";const d=new Date(t.length===10?t+"T00:00":t);return d.toLocaleDateString("cs-CZ",{weekday:"short",day:"numeric",month:"numeric"})+(t.length>10?" "+t.slice(11,16):" · celý den")};
+const celyDen=(cb,inp)=>{cb.onchange=()=>{const v=inp.value;inp.type=cb.checked?"date":"datetime-local";inp.value=cb.checked?v.slice(0,10):(v?v+"T09:00":"")}};
+let token="";try{token=localStorage.getItem("kariera-token")||""}catch(e){}
+let tab="prehled";try{tab=location.hash.slice(1)||"prehled"}catch(e){}
+const M=document.getElementById("main");
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const bezpecny=u=>/^https?:\/\//i.test(u||"")?u:"#";  // jen http(s): odkazy z cizích webů a mailů nesmí spustit javascript:
+const BARVY=["#0e7490","#7c3aed","#b45309","#1d4ed8","#0f766e","#be123c","#4338ca","#a16207","#0891b2","#9333ea","#15803d","#c2410c"];
+const inic=n=>{const w=String(n||"?").replace(/[,]?\s*(a\.\s?s\.?|s\.\s?r\.\s?o\.?|spol\..*|s\.p\.|se)$/i,"").split(/[\s,.&()-]+/).filter(x=>/[0-9A-Za-zÀ-ž]/.test(x));
+  return (w.length>1?w[0][0]+w[1][0]:(w[0]||"?").slice(0,2)).toUpperCase()};
+const barva=n=>BARVY[[...String(n||"")].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7)%BARVY.length];
+const logoF=n=>`<div class="logo-f" style="background:${barva(n)}" aria-hidden="true">${esc(inic(n))}</div>`;
+const ph=(t,p,akce="")=>`<div class="ph"><div><h1>${t}</h1>${p?`<p>${p}</p>`:""}</div>${akce?`<div class="akce">${akce}</div>`:""}</div>`;
+const CRUMB={prehled:"Přehled",navrhy:"Návrhy",firmy:"Firmy",kalendar:"Kalendář",sber:"Sběr a úlohy",profil:"Profil a CV",nastaveni:window.NAZEV_NASTAVENI,osloveni:"Přehled / <b>Vyřazené leady</b>"};
+const crumb=h=>{document.getElementById("crumb").innerHTML=h};
+function fmt(t){
+  t=String(t??"").replace(/\r\n?/g,"\n").replace(/_{5,}/g,"").trim();if(!t)return "";
+  if(!t.includes("\n")){/* úryvek bez zalomení: obnovit oslovení, odstavce a podpis */
+    t=t.replace(/^((Dobrý den|Dobrý večer|Vážen[ýá]|Ahoj|Hello|Hi|Dear)[^,.!?]{0,40}(,\s*(pane|paní|milý|milá)\s[^,.!?]{1,30})?[,!])\s+/i,"$1\n\n")
+     .replace(/\s+((S pozdravem|Se srdečným pozdravem|S přáním hezkého dne|Best regards|Kind regards)\b)/i,"\n-- \n$1")
+     .replace(/((S pozdravem|Best regards|Kind regards)(\s*\/\s*(Best|Kind) regards)?),?\s+/i,"$1,\n").replace(/\s+((M|T|Tel|Mobil|E)\s*:\s*[+\d])/g,"\n$1")
+     .replace(/([.?!])\s+(?=(Děkuji|Díky|Pokud|Zajímalo|Rádi|Budu|Ozvěte|V případě)\b)/g,"$1\n\n")}
+  const link=x=>esc(x).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>').replace(/([\w.+-]+@[\w-]+\.[\w.-]+)/g,'<a href="mailto:$1">$1</a>');
+  let sig="";const si=t.search(/\n-- ?\n|\n(S pozdravem|Best regards|Kind regards)[^\n]*\n/i);
+  if(si>=0){sig=t.slice(si).replace(/^\s*-- ?\n/,"").trim();t=t.slice(0,si)}
+  const out=[];let q=[];
+  const flush=()=>{if(q.length){out.push(`<blockquote>${q.map(link).join("<br>")}</blockquote>`);q=[]}};
+  t.split(/\n{2,}/).forEach(par=>{const L=par.split("\n");
+    if(L.every(l=>/^\s*>/.test(l))){q.push(...L.map(l=>l.replace(/^\s*>\s?/,"")));return}
+    flush();out.push(`<p>${L.map(link).join("<br>")}</p>`)});
+  flush();if(sig)out.push(`<div class="sig">${sig.split("\n").map(link).join("<br>")}</div>`);
+  return `<div class="mail">${out.join("")}</div>`}
+const cas=s=>{if(!s)return 0;const t=String(s);const d=new Date(/Z|[+-]\d\d:?\d\d$/.test(t)?t:t.replace(" ","T"));return isNaN(d)?0:d.getTime()};
+const dt=s=>{const t=cas(s);if(!t)return s?String(s):"";const d=new Date(t),p=n=>String(n).padStart(2,"0");return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`};
+function toast(t,chyba){const e=document.getElementById("toast");e.textContent=t;e.classList.toggle("chyba",!!chyba);e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),chyba?7000:3500)}
+async function api(path,opt={}){
+  const r=await fetch(path,{...opt,headers:{"Authorization":"Bearer "+token,"Content-Type":"application/json",...(opt.headers||{})},body:opt.body?JSON.stringify(opt.body):undefined});
+  if(r.status===401){login();throw new Error("Přihlaste se tokenem")}
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(d.detail||("Chyba "+r.status));
+  return d}
+const act=(fn,ok)=>async e=>{const b=e.currentTarget;b.disabled=true;try{await fn();if(ok)toast(ok);await show()}catch(err){toast(err.message,true)}finally{b.disabled=false}};
+function chip(s){return `<span class="chip s-${esc(s)}">${esc(STAVY[s]||s)}</span>`}
+function login(){
+  M.innerHTML=`<form class="login"><h2>Přihlášení</h2><p class="muted">Token vypíše příkaz <code>kariera token</code> (soubor token.txt ve složce dat).</p><input type="text" id="tok" placeholder="Token" autocomplete="off"><button class="b p">Přihlásit</button></form>`;
+  M.querySelector("form").onsubmit=e=>{e.preventDefault();token=document.getElementById("tok").value.trim();try{localStorage.setItem("kariera-token",token)}catch(e){}nastNacti().then(show)}}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;if(tab==="navrhy")navrhEdit=null;location.hash=tab;document.getElementById("app").classList.remove("menu");show()});
+document.getElementById("menu-btn").onclick=e=>{e.stopPropagation();document.getElementById("app").classList.toggle("menu")};
+document.querySelector("main").addEventListener("click",()=>document.getElementById("app").classList.remove("menu"));
+/* hledání v horní liště: vede do Firem a filtruje je; ⌘K / Ctrl+K na něj skočí */
+const globq=document.getElementById("globq");
+globq.oninput=()=>{hledej=globq.value.toLowerCase();firmyLimit=60;clearTimeout(globq._t);globq._t=setTimeout(()=>{if(tab!=="firmy"){tab="firmy";location.hash=tab}else show()},220)};
+globq.onkeydown=e=>{if(e.key==="Escape"){globq.value="";globq.oninput();globq.blur()}};
+document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();globq.focus();globq.select()}});
+/* sběr z horní lišty: druhé kliknutí potvrdí */
+const sberBtn=document.getElementById("top-sber");
+sberBtn.onclick=async()=>{const t=sberBtn.querySelector(".sber-txt");
+  if(!sberBtn.dataset.ok){sberBtn.dataset.ok=1;t.textContent="Opravdu spustit sběr?";clearTimeout(sberBtn._t);sberBtn._t=setTimeout(()=>{delete sberBtn.dataset.ok;t.textContent="Spustit sběr"},4000);return}
+  delete sberBtn.dataset.ok;t.textContent="Spustit sběr";sberBtn.disabled=true;
+  try{await api("/api/sber",{method:"POST",body:{}});toast("Sběr zařazen. Po něm se spočítá shoda, dohledají kontakty a copywriter připraví návrhy.");tab="sber";location.hash=tab}
+  catch(err){toast(err.message,true)}finally{sberBtn.disabled=false}};
+
+async function badges(){try{const d=await api("/api/prehled");
+  const o=document.getElementById("n-osl"),n=document.getElementById("n-nav");
+  const nn=d.nove_odpovedi.length+d.follow_up.length+(d.nove_firmy||[]).length;o.hidden=!nn;o.textContent=nn;
+  n.hidden=!d.navrhy_k_revizi;n.textContent=d.navrhy_k_revizi}catch(e){}}
+
+/* zvonek: notifikace za 14 dní, nové od posledního otevření */
+let zvPosledni=-1;
+const NIKONA={odpoved:"",navrh:"",davka:"",hromadne:"",chyba:"chyba"};
+function kdyRel(c){const d=new Date(c.replace(" ","T")+"Z"),s=(Date.now()-d)/1000;
+  if(s<60)return"před chvílí";if(s<3600)return`před ${Math.round(s/60)} min`;if(s<86400)return`před ${Math.round(s/3600)} h`;
+  return d.toLocaleString("cs-CZ",{day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"})}
+async function zvonek(){if(!token)return;try{const d=await api("/api/notifikace");const n=document.getElementById("zv-n"),z=document.getElementById("zvonek");
+  n.hidden=!d.neprectene;n.textContent=d.neprectene>99?"99+":d.neprectene;
+  if(zvPosledni>=0&&d.neprectene>zvPosledni){z.classList.remove("zvoni");void z.offsetWidth;z.classList.add("zvoni");n.classList.remove("nove");void n.offsetWidth;n.classList.add("nove");
+    const nova=d.polozky.find(p=>p.nova);if(nova)toast(nova.text,nova.typ==="chyba")}
+  zvPosledni=d.neprectene;zvonek.data=d}catch(e){}}
+function zavriPanel(){const p=document.querySelector(".panel-notif");if(p)p.remove();document.getElementById("zv-btn").setAttribute("aria-expanded","false")}
+document.getElementById("zv-btn").onclick=async e=>{e.stopPropagation();if(document.querySelector(".panel-notif"))return zavriPanel();
+  await zvonek();const d=zvonek.data||{polozky:[]};const p=document.createElement("div");p.className="panel-notif";p.setAttribute("role","dialog");p.setAttribute("aria-label","Notifikace");
+  p.innerHTML=`<h4>Notifikace <span class="muted" style="font-weight:400">${d.neprectene?d.neprectene+" nových":"vše přečteno"}</span></h4>${d.polozky.map((x,i)=>`<div class="notif ${x.nova?"nova":""} ${NIKONA[x.typ]||""}" data-i="${i}"><span class="ik"></span><div><div>${esc(x.text)}</div><div class="kdy">${kdyRel(x.cas)}</div></div></div>`).join("")||'<p class="empty">Za posledních 14 dní nic.</p>'}`;
+  document.getElementById("zvonek").appendChild(p);document.getElementById("zv-btn").setAttribute("aria-expanded","true");
+  p.onclick=ev=>{ev.stopPropagation();const el=ev.target.closest(".notif");if(!el)return;const x=d.polozky[+el.dataset.i];zavriPanel();
+    if(x.osloveni_id)osloveniDetail(x.osloveni_id);else if(x.tab){tab=x.tab;location.hash=tab;show()}};
+  if(d.neprectene){try{await api("/api/notifikace/precteno",{method:"POST"});zvPosledni=0;document.getElementById("zv-n").hidden=true}catch(err){}}};
+document.addEventListener("click",zavriPanel);document.addEventListener("keydown",e=>{if(e.key==="Escape")zavriPanel()});
+setInterval(zvonek,60000);
+
+async function show(){
+  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===(tab==="osloveni"?"prehled":tab)));
+  crumb(`<b>${CRUMB[tab]||"Přehled"}</b>`.replace("<b>Přehled / <b>","Přehled / <b>").replace("</b></b>","</b>"));
+  if(!token)return login();
+  try{await ({prehled,firmy,osloveni,kalendar,navrhy,sber,profil,nastaveni}[tab]||prehled)();badges();zvonek()}catch(e){if(token)M.innerHTML=`<p class="empty">${esc(e.message)}</p>`}}
+
+// Koncové stavy jsou ve výchozím stavu sbalené do úzkého proužku, ať se zbytek kanbanu vejde na šířku.
+const KONEC=["zamitnuto","bez_odpovedi"];
+const rozbalene=new Set((()=>{try{return JSON.parse(localStorage.getItem("kanban-rozbalene")||"[]")}catch(e){return[]}})());
+const ulozRozbalene=()=>{try{localStorage.setItem("kanban-rozbalene",JSON.stringify([...rozbalene]))}catch(e){}};
+function kanban(L){
+  return `<div class="kanban">${Object.entries(STAVY).map(([k,t])=>{const c=L.filter(o=>o.stav===k);
+   const sbal=KONEC.includes(k)&&c.length&&!rozbalene.has(k),uzky=!c.length||sbal;
+   return `<div class="col${uzky?" uzky":""}${sbal?" sbaleny":""}" data-stav="${k}" ${sbal?`role="button" tabindex="0" aria-expanded="false" title="${t}: ${c.length}, kliknutím rozbalíte"`:c.length?"":`title="${t}: prázdné"`}><h3>${t} · ${c.length}${KONEC.includes(k)&&c.length&&!sbal?`<button class="lnk sbal" data-sbal="${k}">sbalit</button>`:""}</h3>${sbal?"":c.map(o=>`
+   <div class="card" draggable="true" data-id="${o.id}" data-open="${o.id}"><b style="font-size:14px;font-family:var(--sans)">${esc(o.nazev)}</b><div class="muted">${esc(o.odeslano||"")}${o.follow_up&&["odeslano","prijato"].includes(k)?" · FU "+esc(o.follow_up):""}${o.k_potvrzeni?" · <b>nová odpověď</b>":""}</div>${karta(o,k)}</div>`).join("")}</div>`}).join("")}</div>`}
+function karta(o,k){const t=[];
+  if(o.kolo_pohovoru&&!["odeslano","prijato"].includes(k))t.push(`<span class="tag">${o.kolo_pohovoru}. kolo</span>`);
+  if(o.dalsi_termin)t.push(`<span class="tag">${esc(kdy(o.dalsi_termin))}</span>`);
+  if(o.zadani)t.push(`<span class="tag">zadání</span>`);
+  if(["feedback","prijato","jednani"].includes(k)){const n=dny(o.posledni_zprava||o.ve_stavu_od);if(n!=null)t.push(`<span class="tag ${n>=7?"w":""}">čeká ${n} d</span>`)}
+  return t.length?`<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:4px">${t.join("")}</div>`:""}
+function kanbanEvents(znovu){
+  let tazeny=null;
+  M.querySelectorAll(".kanban .card").forEach(c=>{
+    c.ondragstart=e=>{tazeny=c.dataset.id;c.classList.add("drag");e.dataTransfer.setData("text/plain",tazeny);
+      setTimeout(()=>c.closest(".kanban").classList.add("tahani"),0)};  // až po startu tažení, změna rozvržení by ho jinak zrušila
+    c.ondragend=()=>{c.classList.remove("drag");M.querySelector(".kanban")?.classList.remove("tahani")};
+    c.onclick=()=>osloveniDetail(+c.dataset.open)});
+  M.querySelectorAll(".kanban .col.sbaleny").forEach(col=>{const roz=()=>{rozbalene.add(col.dataset.stav);ulozRozbalene();znovu()};
+    col.onclick=roz;col.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();roz()}}});
+  M.querySelectorAll(".kanban [data-sbal]").forEach(b=>b.onclick=()=>{rozbalene.delete(b.dataset.sbal);ulozRozbalene();znovu()});
+  M.querySelectorAll(".kanban .col").forEach(col=>{
+    col.ondragover=e=>{e.preventDefault();col.classList.add("over")};
+    col.ondragleave=()=>col.classList.remove("over");
+    col.ondrop=async e=>{e.preventDefault();col.classList.remove("over");const id=e.dataTransfer.getData("text/plain")||tazeny;if(!id)return;
+      try{await api(`/api/osloveni/${id}/stav`,{method:"POST",body:{stav:col.dataset.stav,text:"přesunuto v kanbanu"}});toast("Stav změněn na "+STAVY[col.dataset.stav]);await znovu();badges()}catch(err){toast(err.message)}}})}
+async function prehled(){
+  const [d,L]=await Promise.all([api("/api/prehled"),api("/api/osloveni")]);const s=d.stavy;
+  const odp=["jednani","pohovor","ukol","feedback","nabidka"].reduce((a,k)=>a+(s[k]||0),0);
+  const h=new Date().getHours(),poz=h<10?"Dobré ráno":h<18?"Dobrý den":"Dobrý večer";
+  const souhrn=[d.nove_odpovedi.length?`${d.nove_odpovedi.length} ${d.nove_odpovedi.length===1?"odpověď čeká":"odpovědi čekají"} na potvrzení`:"",
+    d.navrhy_k_revizi?`${d.navrhy_k_revizi} návrhů k revizi`:"",d.terminy.filter(t=>t.typ!=="follow_up").length?`${d.terminy.filter(t=>t.typ!=="follow_up").length} termínů do 14 dní`:"",
+    d.follow_up.length?`${d.follow_up.length} follow-upů po termínu`:""].filter(Boolean).join(" · ")||"Nic nečeká, všechno je vyřízené.";
+  M.innerHTML=ph(`${poz}${window.JMENO_OSLOVENI?", "+esc(window.JMENO_OSLOVENI):""}`,souhrn,`<button class="b" id="sync">Načíst poštu</button>${d.navrhy_k_revizi?`<button class="b p" data-tab-go="navrhy">Otevřít návrhy</button>`:""}`)+`<div class="cards">
+   <div class="card"><b>${d.firmy}</b><span>firem v evidenci</span></div>
+   <div class="card"><b>${d.ve_vyberu}</b><span>ve výběru</span></div>
+   <div class="card"><b>${Object.values(s).reduce((a,b)=>a+b,0)}</b><span>oslovení</span></div>
+   <div class="card"><b>${odp}</b><span>v jednání a pohovorech</span></div>
+   <div class="card"><b>${s.zamitnuto||0}</b><span>zamítnuto</span></div>
+   <div class="card"><b>${d.navrhy_k_revizi}</b><span>návrhů k revizi</span></div></div><div class="prehled-grid">
+  <div class="box kan-box"><h2>Leady <span class="bar"><span class="muted" style="font-weight:400">přetažením karty změníte stav</span><button class="b" id="vyr">Vyřazené</button></span></h2>${kanban(L)}</div>
+  <div class="box"><h2>Nejbližší pohovory a úkoly <span class="bar"><span class="muted" style="font-weight:400">${d.terminy.filter(t=>t.typ==="follow_up").length} follow-upů za 14 dní</span><button class="b" data-tab-go="kalendar">Kalendář</button></span></h2>${d.terminy.filter(t=>t.typ!=="follow_up").map(t=>`
+   <div class="item"><div class="grow"><span class="tag">${esc(TYPY[t.typ]||t.typ)}</span><b>${esc(t.firma||"")}</b> ${esc(t.nazev)}<div class="muted">${esc(kdy(t.zacatek))}${terminInfo(t)}</div></div>${t.osloveni_id?`<button class="b" data-open="${t.osloveni_id}">Detail</button>`:""}</div>`).join("")||'<p class="empty">Na příštích 14 dní nic.</p>'}</div>
+  <div class="box"><h2>Nové odpovědi k potvrzení</h2>${d.nove_odpovedi.map(z=>`
+   <div class="item"><div class="grow"><b>${esc(z.nazev)}</b><div class="muted">${esc(z.predmet)} · ${dt(z.datum)}</div>${z.kontrola?`<div class="muted">⚠ ke kontrole: ${esc(z.kontrola)}</div>`:""}</div>
+   <span class="muted">návrh:</span>${z.navrh_stavu?chip(z.navrh_stavu):'<span class="muted">beze změny</span>'}
+   <button class="b p" data-ok="${z.id}">Potvrdit</button><button class="b" data-no="${z.id}">Ponechat stav</button>
+   <button class="b" data-open="${z.osloveni_id}">Detail</button></div>`).join("")||'<p class="empty">Žádné nové odpovědi.</p>'}</div>
+  ${d.nove_firmy.length?`<div class="box"><h2>Nové firmy v poště <span class="muted" style="font-weight:400">náborové maily od firem, které tu nemají lead</span></h2>${d.nove_firmy.map(f=>`
+   <div class="item"><div class="grow"><b>${esc(f.nazev||f.jmeno||f.domena)}</b> <span class="muted">${esc(f.domena)}${f.pocet>1?" · "+f.pocet+" maily":""}</span>
+    <div class="muted">${esc(f.predmet||"")} · ${esc(f.od)} · ${dt(f.datum)}</div>${f.uryvek?`<button class="b-odkaz" data-nfm="${esc(f.domena)}" data-nfn="${esc(f.nazev||f.jmeno||f.domena)}">Náhled mailu${f.pocet>1?"ů ("+f.pocet+")":""}</button>`:""}</div>
+    <button class="b p" data-nf="${esc(f.domena)}" data-nfn="${esc(f.nazev||f.jmeno||"")}">Založit lead</button><button class="b" data-nfi="${esc(f.domena)}">Ignorovat</button></div>`).join("")}</div>`:""}
+  <div class="box fu-box"><h2>Follow-upy <span class="muted" style="font-weight:400">${d.follow_up.length} po termínu · ${(d.follow_upy||[]).length} naplánováno celkem</span></h2>${(d.follow_upy||[]).slice(0,fuVse?999:8).map(f=>{const po=f.follow_up<=dnesIso();return `
+   <div class="item${po?" fu-po":""}"><div class="grow"><b>${esc(f.nazev)}</b><div class="muted">${po?'<span class="chip s-zamitnuto">po termínu</span> ':""}${f.sekvence>=2?"rozloučení · 3. mail ze 3":"follow-up · 2. mail ze 3"}${fuNavrh(f,po)}</div></div>
+    ${!f.navrh&&!["ceka","bezi"].includes(f.ukol)?`<button class="b${po?" p":""}" data-fuw="${f.id}" data-fuwd="${f.druh}" title="Copywriter napíše nový návrh">Napsat ${po?"znovu":"návrh"}</button>`:""}
+    <input type="date" class="fu-dat" data-fud="${f.id}" value="${esc(f.follow_up)}" aria-label="Termín follow-upu ${esc(f.nazev)}">
+    <button class="b" data-fu7="${f.id}" data-fuz="${esc(f.follow_up)}" title="Posunout o týden">+7 dní</button>
+    <button class="b" data-fux="${f.id}" title="Zrušit follow-up a zahodit jeho rozepsané návrhy">Zrušit</button>
+    <button class="b" data-open="${f.id}">Detail</button></div>`}).join("")||'<p class="empty">Žádný follow-up není naplánovaný.</p>'}
+   ${(d.follow_upy||[]).length>8?`<div class="item"><button class="b-odkaz" id="fu-vse">${fuVse?"Zobrazit méně":"Zobrazit všech "+d.follow_upy.length}</button></div>`:""}</div></div>`;
+  const fuUloz=(id,datum,ok)=>api(`/api/osloveni/${id}/follow-up`,{method:"POST",body:{datum}}).then(r=>{toast(ok+(r.zahozeno_navrhu?`, zahozeno návrhů: ${r.zahozeno_navrhu}`:""));show()}).catch(e=>toast(e.message,true));
+  M.querySelectorAll("[data-fud]").forEach(i=>i.onchange=()=>i.value&&fuUloz(i.dataset.fud,i.value,"Termín follow-upu změněn"));
+  M.querySelectorAll("[data-fu7]").forEach(b=>b.onclick=()=>{const z=new Date(Math.max(Date.now(),new Date(b.dataset.fuz+"T12:00").getTime()));z.setDate(z.getDate()+7);fuUloz(b.dataset.fu7,z.toISOString().slice(0,10),"Follow-up posunut o týden")});
+  M.querySelectorAll("[data-fux]").forEach(b=>b.onclick=()=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent="Opravdu zrušit?";b.classList.add("p");setTimeout(()=>{if(b.isConnected){delete b.dataset.ok;b.textContent="Zrušit";b.classList.remove("p")}},4000);return}
+    fuUloz(b.dataset.fux,null,"Follow-up zrušen")});
+  M.querySelectorAll("[data-fuw]").forEach(b=>b.onclick=act(()=>api("/api/copywriter",{method:"POST",body:{druh:b.dataset.fuwd,osloveni_id:+b.dataset.fuw}}),"Copywriter píše návrh, najdete ho v Návrzích"));
+  const fv=M.querySelector("#fu-vse");if(fv)fv.onclick=()=>{fuVse=!fuVse;show()};
+  M.querySelectorAll("[data-nf]").forEach(b=>b.onclick=async e=>{const n=prompt("Název firmy pro nový lead:",b.dataset.nfn||b.dataset.nf);if(n===null)return;
+    await act(()=>api("/api/nove-firmy/zalozit",{method:"POST",body:{domena:b.dataset.nf,nazev:n}}),"Lead založen, maily z domény jsou přiřazené")(e)});
+  M.querySelectorAll("[data-nfm]").forEach(b=>b.onclick=()=>mailyFirmy(b.dataset.nfm,b.dataset.nfn));
+  M.querySelectorAll("[data-nfi]").forEach(b=>b.onclick=act(()=>api("/api/nove-firmy/ignorovat",{method:"POST",body:{domena:b.dataset.nfi}}),"Doména se už nebude nabízet"));
+  M.querySelector("#sync").onclick=act(async()=>{const r=await api("/api/posta/sync",{method:"POST"});toast(`Nové zprávy: ${r.in} příchozí, ${r.out} odeslané`)});
+  M.querySelectorAll("[data-ok]").forEach(b=>b.onclick=act(()=>api(`/api/zpravy/${b.dataset.ok}/potvrdit`,{method:"POST",body:{prijmout:true}}),"Stav změněn"));
+  M.querySelectorAll("[data-no]").forEach(b=>b.onclick=act(()=>api(`/api/zpravy/${b.dataset.no}/potvrdit`,{method:"POST",body:{prijmout:false}}),"Stav ponechán"));
+  M.querySelectorAll("button[data-open]").forEach(b=>b.onclick=()=>osloveniDetail(+b.dataset.open));
+  M.querySelectorAll("[data-tab-go]").forEach(b=>b.onclick=()=>{tab=b.dataset.tabGo;location.hash=tab;show()});
+  M.querySelector("#vyr").onclick=()=>{vyrazene=true;tab="osloveni";location.hash=tab;show()};
+  kanbanEvents(prehled)}
+
+let mesic=new Date();mesic.setDate(1);
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+async function kalendar(){
+  const start=new Date(mesic);start.setDate(1-((start.getDay()+6)%7));
+  const konec=new Date(start);konec.setDate(start.getDate()+41);
+  const [T,L]=await Promise.all([api(`/api/kalendar?od=${iso(start)}&do=${iso(konec)}`),api("/api/osloveni")]);
+  const dnes=iso(new Date()),bunky=[];
+  for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);const k=iso(d),ev=T.filter(t=>t.zacatek.slice(0,10)===k);
+    bunky.push(`<div class="d ${d.getMonth()!==mesic.getMonth()?"mimo":""} ${k===dnes?"dnes":""} ${ev.length?"":"prazdny"}"><span class="c">${d.toLocaleDateString("cs-CZ",{weekday:"short"}).slice(0,2)} ${d.getDate()}.</span>${ev.map(t=>`<div class="ev ${t.typ} ${t.hotovo?"hotovo":""}" data-ev="${t.osloveni_id||""}" title="${esc((t.firma||"")+" · "+t.nazev)}">${t.zacatek.length>10?esc(t.zacatek.slice(11,16))+" ":""}${esc(t.firma||t.nazev)}</div>`).join("")}</div>`)}
+  const pristi=T.filter(t=>t.zacatek.slice(0,10)>=dnes);
+  M.innerHTML=ph("Kalendář","Pohovory, úkoly a follow-upy; termíny z pošty se doplňují samy.")+`<div class="bar"><button class="b" id="pred">←</button><b style="min-width:150px;text-align:center">${mesic.toLocaleDateString("cs-CZ",{month:"long",year:"numeric"})}</b><button class="b" id="dal">→</button><button class="b" id="dnes">Dnes</button>
+   <span class="muted"><span class="tag" style="background:var(--accent-soft);color:var(--accent)">pohovor</span><span class="tag">úkol</span><span class="tag" style="background:none;color:var(--muted)">follow-up</span></span></div>
+  <div class="box"><div class="cal">${["po","út","st","čt","pá","so","ne"].map(x=>`<div class="dn">${x}</div>`).join("")}${bunky.join("")}</div></div>
+  <div class="box"><h2>Přidat termín</h2><div class="item"><select id="t-lead"><option value="">bez leadu</option>${L.filter(o=>!["zamitnuto","bez_odpovedi"].includes(o.stav)).map(o=>`<option value="${o.id}">${esc(o.nazev)}</option>`).join("")}</select>
+   <select id="t-typ">${["pohovor","ukol","jine"].map(k=>`<option value="${k}">${TYPY[k]}</option>`).join("")}</select>
+   <input type="text" id="t-naz" placeholder="Co (např. 2. kolo s CTO)"><input type="datetime-local" id="t-kdy"><label class="muted" style="display:flex;gap:4px;align-items:center"><input type="checkbox" id="t-cd">celý den</label><input type="text" id="t-odk" placeholder="Odkaz na schůzku (volitelně)"><button class="b p" id="t-ok">Přidat</button></div></div>
+  <div class="box"><h2>Nadcházející v tomto zobrazení</h2>${pristi.map(t=>`<div class="item"><div class="grow"><span class="tag">${esc(TYPY[t.typ]||t.typ)}</span><b>${esc(t.firma||"")}</b> ${esc(t.nazev)}<div class="muted">${esc(kdy(t.zacatek))}${terminInfo(t)}</div></div>
+   ${t.id?`<button class="b" data-hot="${t.id}" data-v="${t.hotovo?0:1}">${t.hotovo?"Vrátit":"Hotovo"}</button>`:""}${t.osloveni_id?`<button class="b" data-open="${t.osloveni_id}">Detail</button>`:""}</div>`).join("")||'<p class="empty">Nic naplánovaného.</p>'}</div>`;
+  M.querySelector("#pred").onclick=()=>{mesic.setMonth(mesic.getMonth()-1);kalendar()};
+  M.querySelector("#dal").onclick=()=>{mesic.setMonth(mesic.getMonth()+1);kalendar()};
+  M.querySelector("#dnes").onclick=()=>{mesic=new Date();mesic.setDate(1);kalendar()};
+  M.querySelectorAll("[data-ev]").forEach(e=>e.onclick=()=>{if(e.dataset.ev)osloveniDetail(+e.dataset.ev)});
+  M.querySelectorAll("button[data-open]").forEach(b=>b.onclick=()=>osloveniDetail(+b.dataset.open));
+  M.querySelectorAll("[data-hot]").forEach(b=>b.onclick=act(()=>api(`/api/terminy/${b.dataset.hot}/hotovo`,{method:"POST",body:{hotovo:+b.dataset.v}})));
+  celyDen(M.querySelector("#t-cd"),M.querySelector("#t-kdy"));
+  M.querySelector("#t-ok").onclick=act(async()=>{const z=M.querySelector("#t-kdy").value;if(!z)throw new Error("Vyplňte datum");
+    const lead=M.querySelector("#t-lead").value,typ=M.querySelector("#t-typ").value;
+    await api("/api/terminy",{method:"POST",body:{osloveni_id:lead?+lead:null,typ,nazev:M.querySelector("#t-naz").value||TYPY[typ],zacatek:z,odkaz:M.querySelector("#t-odk").value||null}})},"Termín přidán")}
+
+let filtr="vse",hledej="";
+let firmyLimit=60;
+async function firmy(){
+  const all=await api("/api/firmy");
+  const aktivni=f=>f.leady.filter(o=>!o.vyrazeno);
+  const L=all.filter(f=>(filtr==="vse"?f.vyber!=="vyrazeno":filtr==="kontakt"?f.vyber==="kontakt":filtr==="osl"?f.leady.length:filtr==="navrh"?f.navrh:f.vyber==="vyrazeno")
+    &&(!hledej||(f.nazev+" "+f.inzeraty.map(i=>i.pozice).join(" ")+" "+f.leady.map(o=>o.pozice).join(" ")).toLowerCase().includes(hledej)));
+  const pocet=k=>all.filter(f=>k==="vse"?f.vyber!=="vyrazeno":k==="kontakt"?f.vyber==="kontakt":k==="osl"?f.leady.length:k==="navrh"?f.navrh:f.vyber==="vyrazeno").length;
+  const sk=f=>f.skore!=null?f.skore:f.fit!=null?Math.max(1,Math.round(f.fit/10)):null;
+  const V=L.slice(0,firmyLimit);
+  M.innerHTML=ph("Firmy",`${all.length} firem z kariérních portálů a ARES${hledej?` · hledání „${esc(hledej)}“: ${L.length}`:""}`)+`<div class="bar"><div class="seg" role="group" aria-label="Filtr">${[["vse","Vše"],["osl","Oslovené"],["navrh","Návrh čeká"],["kontakt","Ve výběru"],["vyrazeno","Vyřazené"]].map(([k,t])=>`<button class="${filtr===k?"on":""}" data-f="${k}">${t}<i>${pocet(k)}</i></button>`).join("")}</div>
+   <input type="search" id="q" placeholder="Hledat firmu nebo pozici" value="${esc(hledej)}" aria-label="Hledat firmu nebo pozici" style="max-width:320px;margin-left:auto"></div>
+   ${V.length?`<div class="leady">${V.map(f=>{const x=sk(f);const A=aktivni(f);return `<article class="lead">
+    <div class="hlava">${logoF(f.nazev)}<h3><button class="lnk" data-fd="${esc(f.ico)}" title="Detail firmy: leady, historie, poznámky" style="font:inherit;color:inherit;text-align:left;padding:0;text-decoration:none">${esc(f.nazev)}</button>${f.velikost?`<span class="pozice">${esc(f.velikost)} zaměstnanců</span>`:""}</h3>
+     ${x!=null?`<span class="skore ${x>=7?"":x>=4?"str":"sl"} ${f.skore==null?"odhad":""}" title="${f.skore==null?"Odhad ze shody dávky":"Shoda podle sumáře modelu"}">${x}/10</span>`:""}</div>
+    <div class="bar" style="gap:6px">${A.length?A.map(o=>`<button class="chip tagl s-${esc(o.stav)}" data-open="${o.id}" title="Otevřít lead">osloveno · ${esc(STAVY[o.stav]||o.stav)}</button>`).join(""):""}
+     ${f.leady.some(o=>o.vyrazeno)&&!A.length?'<span class="chip s-zamitnuto">lead vyřazen</span>':""}
+     ${f.navrh?`<button class="chip tagl" data-gonav="1" title="Otevřít Návrhy">návrh ${esc(NSTAV[f.navrh]||f.navrh)}</button>`:""}
+     ${!f.leady.length&&!f.navrh?'<span class="chip">neosloveno</span>':""}
+     ${f.vyber==="kontakt"?'<span class="chip s-odeslano">ve výběru</span>':f.vyber==="vyrazeno"?'<span class="chip s-zamitnuto">vyřazeno</span>':""}
+     ${f.skupina?`<span class="chip">skupina ${esc(f.skupina)}</span>`:""}</div>
+    ${f.leady.length?`<div class="shoda"><span>Oslovení</span>${f.leady.slice(0,3).map(o=>`<button class="lnk" data-open="${o.id}" style="text-align:left;padding:0;font-size:13px">${esc(o.pozice)}${o.odeslano?` <span class="muted">· ${esc(o.odeslano)}</span>`:""}</button>`).join("")}</div>`:""}
+    ${f.inzeraty.length?`<div class="shoda"><span>Inzeráty${f.pocet_inzeratu>3?" · "+f.pocet_inzeratu:""}</span>${f.inzeraty.slice(0,3).map(i=>`<a href="${esc(bezpecny(i.url))}" target="_blank" rel="noopener">${esc(i.pozice)}</a>`).join("")}</div>`:""}
+    ${f.poznamka?`<div class="muted" style="font-size:13px">📝 ${esc(f.poznamka.slice(0,140))}</div>`:""}
+    <div class="odkazy">${odkaz(f.web,"Web ↗")}${f.emaily?`<span class="muted">${esc(f.emaily.split("|")[0])}</span>`:""}</div>
+    <div class="pata" style="gap:6px">
+     <button class="b" data-fd="${esc(f.ico)}">Detail</button>
+     <button class="b" data-cw="${esc(f.ico)}" title="Copywriter připraví první mail této firmě">Návrh mailu</button>
+     <button class="b ${f.vyber==="kontakt"?"p":""}" data-v="kontakt" data-i="${esc(f.ico)}" data-c="${esc(f.vyber||"")}">${f.vyber==="kontakt"?"Ve výběru":"Do výběru"}</button>
+     <button class="b ${f.vyber==="vyrazeno"?"d on":"d"}" data-v="vyrazeno" data-i="${esc(f.ico)}" data-c="${esc(f.vyber||"")}" title="${f.vyber==="vyrazeno"?"Vrátit mezi firmy":"Vyřadit firmu"}" aria-label="${f.vyber==="vyrazeno"?"Vrátit mezi firmy":"Vyřadit firmu"}" style="margin-left:auto">${f.vyber==="vyrazeno"?"↺ Vrátit":"✕"}</button></div>
+   </article>`}).join("")}</div>${L.length>V.length?`<div class="bar" style="justify-content:center"><button class="b" id="vic">Zobrazit dalších ${Math.min(60,L.length-V.length)} z ${L.length-V.length}</button></div>`:""}`
+   :'<div class="box"><p class="empty">Žádná firma neodpovídá.</p></div>'}`;
+  M.querySelectorAll(".lead").forEach((k,i)=>k.style.animationDelay=Math.min(i*25,400)+"ms");
+  M.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{filtr=b.dataset.f;firmyLimit=60;firmy()});
+  const vic=M.querySelector("#vic");if(vic)vic.onclick=()=>{firmyLimit+=60;firmy()};
+  M.querySelectorAll("[data-fd]").forEach(b=>b.onclick=()=>firmaDetail(b.dataset.fd));
+  M.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>osloveniDetail(+b.dataset.open));
+  M.querySelectorAll("[data-gonav]").forEach(b=>b.onclick=()=>{tab="navrhy";location.hash=tab;show()});
+  const q=M.querySelector("#q");if(globq.value.toLowerCase()!==hledej)globq.value=hledej;q.oninput=()=>{hledej=q.value.toLowerCase();globq.value=q.value;firmyLimit=60;clearTimeout(q._t);q._t=setTimeout(()=>firmy().then(()=>{const n=M.querySelector("#q");n.focus();n.setSelectionRange(n.value.length,n.value.length)}),250)};
+  M.querySelectorAll("[data-cw]").forEach(b=>b.onclick=async e=>{const p=prompt("Pokyn pro copywritera (volitelně), např. na kterou pozici cílit:","");if(p===null)return;
+    await act(()=>api("/api/copywriter",{method:"POST",body:{druh:"osloveni",ico:b.dataset.cw,pokyn:p}}),"Copywriter píše návrh, najdete ho v Návrzích")(e)});
+  M.querySelectorAll("[data-v]").forEach(b=>b.onclick=act(()=>api(`/api/firmy/${b.dataset.i}/vyber`,{method:"POST",body:{vyber:b.dataset.c===b.dataset.v?null:b.dataset.v}})))}
+
+async function osloveni(){
+  const V=await api("/api/osloveni?vyrazene=true");
+  M.innerHTML=ph("Vyřazené leady","Nepočítají se do přehledu a nové maily se k nim nepřiřazují.",'<button class="b" id="zpetv">← Přehled</button>')+`
+  <div class="box">${V.map(o=>`<div class="item"><div class="grow"><b>${esc(o.nazev)}</b> ${chip(o.stav)}<div class="muted">${esc(o.predmet)} · ${esc(o.komu)}</div></div>
+   <button class="b" data-open="${o.id}">Detail</button><button class="b p" data-obn="${o.id}">Vrátit</button></div>`).join("")||'<p class="empty">Nic vyřazeného.</p>'}</div>`;
+  M.querySelector("#zpetv").onclick=()=>{tab="prehled";location.hash=tab;show()};
+  M.querySelectorAll("button[data-open]").forEach(b=>b.onclick=()=>osloveniDetail(+b.dataset.open));
+  M.querySelectorAll("[data-obn]").forEach(b=>b.onclick=act(()=>api(`/api/osloveni/${b.dataset.obn}/obnovit`,{method:"POST"}),"Lead vrácen"))}
+
+const MD=document.getElementById("modal");
+// Popup s maily od firmy bez leadu. HTML mailu běží v izolovaném iframe bez skriptů, takže si nese vlastní formátování.
+async function mailyFirmy(domena,nazev){
+  const L=await api("/api/nove-firmy/maily?domena="+encodeURIComponent(domena));let i=0;
+  MD.classList.remove("drawer");MD.classList.add("editor");MD.hidden=false;document.body.style.overflow="hidden";
+  const kresli=()=>{const m=L[i];if(!m)return zavri();const html=/<(html|body|div|p|table|br)\b/i.test(m.telo||"");
+    MD.innerHTML=`<div class="box mail-nahled" role="dialog" aria-modal="true" aria-labelledby="mn-tit">
+     <h2 class="ed-hl"><span class="tit"><span class="t"><span id="mn-tit">${esc(m.predmet||"(bez předmětu)")}</span><small>${esc(nazev)} · ${esc(m.jmeno?m.jmeno+" <"+m.od+">":m.od)} · ${dt(m.datum)}</small></span></span>
+      <span class="bar">${L.length>1?`<button class="b ikona" id="mn-pred" ${i?"":"disabled"} aria-label="Novější mail">‹</button><span class="muted">${i+1} / ${L.length}</span><button class="b ikona" id="mn-dal" ${i<L.length-1?"":"disabled"} aria-label="Starší mail">›</button>`:""}
+      <button class="b ikona" id="mn-x" aria-label="Zavřít">✕</button></span></h2>
+     ${html?'<iframe class="mail-telo" sandbox="allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" title="Text mailu"></iframe>'
+       :`<pre class="mail-text">${esc(m.telo||m.uryvek||"Text mailu není k dispozici.")}</pre>`}</div>`;
+    const f=MD.querySelector("iframe");if(f)f.srcdoc='<base target="_blank"><meta http-equiv="Content-Security-Policy" content="script-src \'none\'">'+m.telo;
+    MD.querySelector("#mn-x").onclick=zavri;const p=MD.querySelector("#mn-pred"),d=MD.querySelector("#mn-dal");
+    if(p)p.onclick=()=>{i--;kresli()};if(d)d.onclick=()=>{i++;kresli()}};
+  kresli()}
+function zavri(){const bylEditor=navrhEdit!=null;navrhEdit=null;MD.hidden=true;MD.innerHTML="";MD.classList.remove("drawer","editor");document.body.style.overflow="";
+  if(bylEditor&&tab==="navrhy")show()}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!MD.hidden&&!document.querySelector(".prubeh"))zavri()});
+MD.onclick=e=>{if(e.target===MD)zavri()};
+async function firmaDetail(ico){
+  const M=MD;MD.classList.remove("editor");MD.classList.add("drawer");const d=await api("/api/firmy/"+encodeURIComponent(ico));const f=d.firma;
+  const lead=Object.fromEntries(d.leady.map(o=>[o.id,o]));
+  const NST={k_revizi:"k revizi",test:"test odeslán",schvaleno:"schváleno",odeslano:"odesláno",zahozeno:"zahozeno"};
+  const web=f.web?`<a href="${esc(/^https?:/.test(f.web)?f.web:"https://"+f.web)}" target="_blank" rel="noopener">${esc(f.web)}</a>`:"";
+  M.innerHTML=`<div class="box" role="dialog" aria-modal="true" aria-label="Detail firmy"><h2><span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${logoF(f.nazev)}${esc(f.nazev)} ${f.fit!=null?`<span class="chip">shoda ${f.fit} %</span>`:""} ${f.vyber==="kontakt"?'<span class="chip">ve výběru</span>':f.vyber==="vyrazeno"?'<span class="chip s-zamitnuto">vyřazeno</span>':""}</span><span class="x"><button class="b" id="zpet" aria-label="Zavřít">✕</button></span></h2><div class="detail">
+   <div class="grid2"><span class="muted">IČO</span><span>${/^\d+$/.test(f.ico)?`<a href="https://ares.gov.cz/ekonomicke-subjekty?ico=${esc(f.ico)}" target="_blank" rel="noopener">${esc(f.ico)}</a>`:esc(f.ico)}</span>
+   ${web?`<span class="muted">Web</span><span>${web}</span>`:""}
+   ${[["Velikost",f.velikost],["Obor (NACE)",f.nace],["Kontakt",f.kontakt_osoba],["E-maily",f.emaily],["Telefon",f.telefon],["Zdroj",f.zdroj]].filter(x=>x[1]).map(([k,v])=>`<span class="muted">${k}</span><span>${esc(v)}</span>`).join("")}
+   ${f.formular_url?`<span class="muted">Formulář</span><span><a href="${esc(bezpecny(f.formular_url))}" target="_blank" rel="noopener">kontaktní formulář</a></span>`:""}</div>
+   <div><h3 style="margin:0 0 6px;font-size:14px">Poznámky</h3><textarea id="fp" rows="4" style="width:100%;box-sizing:border-box" placeholder="Co víte o firmě, s kým jste mluvili, na co si dát pozor">${esc(f.poznamka||"")}</textarea>
+    <div class="bar" style="margin-top:6px"><button class="b p" id="fp-ok">Uložit poznámku</button></div></div>
+   <div><h3 style="margin:0 0 6px;font-size:14px">Leady · ${d.leady.length}</h3>${d.leady.map(o=>`<div class="item" style="padding:6px 0"><div class="grow">${chip(o.stav)}${o.vyrazeno?' <span class="chip s-zamitnuto">vyřazeno</span>':""} <b>${esc(o.predmet)}</b><div class="muted">${esc(o.komu)} · ${o.odeslano?"odesláno "+esc(o.odeslano):"neodesláno"}${o.kolo_pohovoru?" · kolo pohovoru "+o.kolo_pohovoru:""}${o.follow_up&&["odeslano","prijato"].includes(o.stav)?" · follow-up "+esc(o.follow_up):""}</div></div><button class="b" data-open="${o.id}">Detail leadu</button></div>`).join("")||'<p class="muted" style="margin:0">Firmu jste zatím neoslovili.</p>'}</div>
+   <div><h3 style="margin:0 0 6px;font-size:14px">Pozice · ${d.inzeraty.filter(i=>!i.vyrazeno).length}${d.inzeraty.some(i=>i.vyrazeno)?` <span class="muted" style="font-weight:400">+ ${d.inzeraty.filter(i=>i.vyrazeno).length} vyřazené</span>`:""}</h3>${d.inzeraty.map(i=>`<div class="item" style="padding:6px 0${i.vyrazeno?";opacity:.55":""}"><div class="grow">${i.hlasil?'<span class="tag">osloveno</span> ':""}${i.vyrazeno?`<span class="chip s-zamitnuto" title="${esc(i.vyrazeno)}">vyřazeno: ${esc(i.vyrazeno.split(":")[0])}</span> `:""}<a href="${esc(bezpecny(i.url))}" target="_blank" rel="noopener">${esc(i.pozice)}</a><div class="muted">${esc([i.portal,i.lokalita,"nalezeno "+i.nalezeno,i.naposledy_videno!==i.nalezeno?"naposledy "+i.naposledy_videno:""].filter(Boolean).join(" · "))}</div></div></div>`).join("")||'<p class="muted" style="margin:0">Žádné inzeráty, firma je z rejstříku.</p>'}</div>
+   ${d.navrhy.length?`<div><h3 style="margin:0 0 6px;font-size:14px">Návrhy mailů</h3>${d.navrhy.map(n=>`<div class="item" style="padding:6px 0"><div class="grow"><span class="chip">${esc(NST[n.stav]||n.stav)}</span> ${esc(n.predmet)}<div class="muted">${esc(DRUH[n.druh]||n.druh)} · ${dt(n.vytvoreno)}</div></div></div>`).join("")}</div>`:""}
+   ${d.terminy.length?`<div><h3 style="margin:0 0 6px;font-size:14px">Termíny</h3>${d.terminy.map(t=>`<div class="item" style="padding:6px 0"><div class="grow"><span class="tag">${esc(TYPY[t.typ]||t.typ)}</span>${esc(kdy(t.zacatek))} · ${esc(t.nazev)}${t.hotovo>0?" · hotovo":t.hotovo<0?" · zrušeno":""}${terminInfo(t)}</div></div>`).join("")}</div>`:""}
+   ${d.hodnoceni.length?`<div><h3 style="margin:0 0 6px;font-size:14px">Hodnocení shody</h3>${d.hodnoceni.map(h=>`<div class="muted" style="margin-bottom:4px"><b>skupina ${esc(h.kategorie)}</b> · ${esc(h.datum)} · ${esc(h.duvod||"")}</div>`).join("")}</div>`:""}
+   <h3 style="margin:8px 0 0;font-size:14px">Historie v JobAgentovi · ${d.zaznamy.length}</h3><div class="tl">${d.zaznamy.map(z=>`<div><b>${esc({inzerat:"Inzerát",hodnoceni:"Hodnocení",davka:"Dávka",sumar:"Sumář",copy:"Copywriter",navrh:"Návrh",lead:"Oslovení",prislo:"Přišlo",odeslo:"Odešlo",udalost:"Lead",termin:"Termín"}[z.druh]||z.druh)}</b> · ${dt(z.cas.length>10?z.cas.replace(" ","T")+(z.cas.includes("Z")?"":"Z"):z.cas)}
+     <div class="muted">${esc(z.text)}${z.odkaz?` · <a href="${esc(bezpecny(z.odkaz))}" target="_blank" rel="noopener">odkaz</a>`:""}${z.osloveni_id?` · <button class="lnk" data-open="${z.osloveni_id}" style="padding:0">lead</button>`:""}</div></div>`).join("")||'<p class="muted">Zatím nic.</p>'}</div>
+  </div></div>`;
+  M.hidden=false;document.body.style.overflow="hidden";
+  M.querySelector("#zpet").onclick=zavri;
+  M.querySelectorAll("button[data-open]").forEach(b=>b.onclick=()=>osloveniDetail(+b.dataset.open));
+  M.querySelector("#fp-ok").onclick=async()=>{try{await api(`/api/firmy/${encodeURIComponent(ico)}/poznamka`,{method:"POST",body:{poznamka:M.querySelector("#fp").value}});toast("Poznámka uložena");if(tab==="firmy")firmy()}catch(err){toast(err.message)}}}
+async function osloveniDetail(id){
+  const M=MD;MD.classList.remove("drawer","editor");const d=await api("/api/osloveni/"+id);const o=d.osloveni;
+  const tl=[...d.zpravy.map(z=>({t:z.datum,h:`<div class="${z.smer}"><div class="hd"><b>${z.smer==="in"?"Přišlo":"Odešlo"}</b><span class="muted">${dt(z.datum)}${z.od&&z.smer==="in"?" · "+esc(z.od):""}</span>${z.smer==="in"&&!d.zadani.some(x=>x.zprava_id===z.id)?`<button class="lnk" data-zad="${z.id}" title="Zpráva obsahuje zadání úkolu nebo case study" style="margin-left:auto">je to zadání</button>`:""}<button class="lnk" data-odeber="${z.id}" title="Zpráva sem nepatří" ${z.smer==="in"&&!d.zadani.some(x=>x.zprava_id===z.id)?'style="margin-left:0"':""}>odebrat z leadu</button></div><div><b style="font-weight:600">${esc(z.predmet)}</b></div>${fmt(z.uryvek)}${z.navrh_stavu&&!z.potvrzeno?`<div>návrh ${chip(z.navrh_stavu)} <button class="b p" data-ok="${z.id}">Potvrdit</button> <button class="b" data-no="${z.id}">Ponechat</button></div>`:""}</div>`})),
+    ...d.udalosti.map(u=>({t:u.datum,h:`<div><b>${esc(STAVY[u.typ]||{vyrazeno:"Vyřazeno",obnoveno:"Vráceno",kolo:"Kolo"}[u.typ]||u.typ)}</b> · ${dt(u.datum)}<div class="muted">${esc(u.text)}</div></div>`}))].sort((a,b)=>cas(a.t)-cas(b.t));
+  M.innerHTML=`<div class="box" role="dialog" aria-modal="true"><h2><span><button class="lnk" id="nafirmu" title="Detail firmy" style="font-weight:600;font-size:inherit;color:inherit;text-decoration:underline">${esc(o.nazev)}</button> ${chip(o.stav)}${o.vyrazeno?'<span class="chip s-zamitnuto">vyřazeno</span>':""}</span><span class="x" style="display:flex;gap:6px">${o.vyrazeno?'<button class="b" id="obnov">Vrátit do leadů</button>':'<button class="b d" id="vyrad">Vyřadit lead</button>'}<button class="b" id="zpet" aria-label="Zavřít">✕</button></span></h2><div class="detail">
+   <div class="grid2"><span class="muted">Komu</span><span>${esc(o.komu)}</span><span class="muted">Předmět</span><span>${esc(o.predmet)}</span>
+   <span class="muted">Odesláno</span><span>${esc(o.odeslano||"")} · dávka ${esc(o.kolo)}</span>
+   <span class="muted">Kolo výběru</span><span class="bar"><button class="b" id="kminus" aria-label="Snížit kolo">−</button><b style="font-family:var(--mono)">${o.kolo_pohovoru||0}</b><button class="b" id="kplus" aria-label="Zvýšit kolo">+</button><span class="muted">při přesunu do Pohovoru se kolo zvýší samo</span></span>
+   <span class="muted">Follow-up</span><span class="bar"><input type="date" id="fu" value="${esc(o.follow_up||"")}"><button class="b" id="fu-ok">Uložit</button>${o.follow_up?'<button class="b" id="fu-x">Zrušit follow-up</button>':'<span class="muted">nenaplánován</span>'}</span>
+   <span class="muted">Změnit stav</span><span class="bar"><select id="st">${Object.entries(STAVY).map(([k,t])=>`<option value="${k}" ${k===o.stav?"selected":""}>${t}</option>`).join("")}</select>
+    <input type="text" id="pozn" placeholder="Poznámka (volitelně)"><button class="b p" id="st-ok">Uložit stav</button></span></div>
+   ${d.zadani.map(z=>`<div class="zad"><div class="hd" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b>Zadání: ${esc(z.predmet)}</b>${z.termin?`<span class="tag">odevzdat ${esc(kdy(z.termin))}</span>`:""}
+     <span class="muted">${{ceka:"čeká na zpracování",bezi:"model zpracovává (pár minut)…",hotovo:"zpracováno "+esc((z.zpracovano||"").replace("T"," ").slice(0,16)),chyba:"chyba: "+esc(z.chyba)}[z.stav]}</span>
+     <button class="b" data-zpr="${z.id}" style="margin-left:auto" ${z.stav==="bezi"?"disabled":""}>${z.stav==="hotovo"?"Zpracovat znovu":"Zpracovat"}</button></div>
+     ${z.souhrn?`<h4>Souhrn</h4><div class="t">${esc(z.souhrn)}</div>`:""}${z.navrh?`<h4>Návrh řešení</h4><div class="t">${esc(z.navrh)}</div>`:""}${z.otazky?`<h4>Otázky pro firmu</h4><div class="t">${esc(z.otazky)}</div>`:""}
+     ${z.prilohy&&z.prilohy!=="[]"?`<div class="muted">Přílohy: ${esc(JSON.parse(z.prilohy).join(", "))}</div>`:""}</div>`).join("")}
+   <div><h3 style="margin:0 0 6px;font-size:14px">Termíny</h3>${d.terminy.map(t=>`<div class="item" style="padding:6px 0"><div class="grow"><span class="tag">${esc(TYPY[t.typ]||t.typ)}</span>${esc(kdy(t.zacatek))} · ${esc(t.nazev)}${t.hotovo<0?' <span class="tag w">zrušeno</span>':""}${terminInfo(t)}</div><button class="lnk" data-tdel="${t.id}">smazat</button></div>`).join("")||'<p class="muted" style="margin:0">Žádné termíny.</p>'}
+    <div class="bar" style="margin-top:6px"><select id="dt-typ">${["pohovor","ukol","jine"].map(k=>`<option value="${k}">${TYPY[k]}</option>`).join("")}</select><input type="text" id="dt-naz" placeholder="Co"><input type="datetime-local" id="dt-kdy"><label class="muted" style="display:flex;gap:4px;align-items:center"><input type="checkbox" id="dt-cd">celý den</label><select id="dt-fm" aria-label="Forma pohovoru"><option value="">forma?</option><option value="osobne">osobně</option><option value="online">online</option></select><input type="text" id="dt-mi" placeholder="Adresa nebo odkaz"><button class="b" id="dt-ok">Přidat termín</button></div></div>
+   <div class="zad"><b>Návrh mailu od copywritera</b><div class="bar"><input type="text" id="cw-pokyn" placeholder="Pokyn (volitelně), např. potvrď čtvrtek 10:00" style="flex:1;min-width:200px">
+    <button class="b" data-cwd="odpoved" ${d.zpravy.some(z=>z.smer==="in")?"":"disabled title=\"Firma zatím nic nenapsala\""}>Odpověď na poslední zprávu</button><button class="b" data-cwd="follow_up">Follow-up</button><button class="b" data-cwd="rozlouceni">Rozloučení</button></div>
+    <span class="muted">Pravidlo tří mailů: odesláno ${o.sekvence||1} ze 3. ${["odeslano","prijato"].includes(o.stav)&&(o.sekvence||1)<3?"Další krok copywriter navrhne sám v den follow-upu, dokud firma neodpoví.":""}</span>
+    <span class="muted">Hotový návrh najdete v záložce Návrhy, tam ho upravíte a odešlete.</span></div>
+   <h3 style="margin:8px 0 0;font-size:14px">Historie</h3><div class="tl">${tl.map(x=>x.h).join("")||'<p class="muted">Zatím nic.</p>'}</div>
+   <details><summary class="muted">Odeslaný text</summary>${fmt(o.telo)}</details></div></div>`;
+  M.hidden=false;document.body.style.overflow="hidden";
+  M.querySelector("#zpet").onclick=zavri;
+  M.querySelector("#nafirmu").onclick=()=>firmaDetail(o.ico);
+  const vy=M.querySelector("#vyrad");if(vy)vy.onclick=async()=>{if(vy.dataset.ok!=="1"){vy.dataset.ok="1";vy.textContent="Opravdu vyřadit?";return}
+    try{await api(`/api/osloveni/${id}/vyradit`,{method:"POST",body:{text:""}});toast("Lead vyřazen");zavri();show()}catch(err){toast(err.message)}};
+  const ob=M.querySelector("#obnov");if(ob)ob.onclick=async()=>{try{await api(`/api/osloveni/${id}/obnovit`,{method:"POST"});toast("Lead vrácen");await again()}catch(err){toast(err.message)}};
+  M.querySelectorAll("[data-odeber]").forEach(b=>b.onclick=async()=>{try{await api(`/api/zpravy/${b.dataset.odeber}/odebrat`,{method:"POST"});toast("Zpráva odebrána z leadu");await again()}catch(err){toast(err.message)}});
+  const again=()=>Promise.all([osloveniDetail(id),show()]);
+  const run=(fn,ok)=>async e=>{const b=e.currentTarget;b.disabled=true;try{await fn();toast(ok);await again();badges()}catch(err){toast(err.message)}finally{b.disabled=false}};
+  M.querySelector("#kminus").onclick=run(()=>api(`/api/osloveni/${id}/kolo`,{method:"POST",body:{kolo:(o.kolo_pohovoru||0)-1}}),"Kolo upraveno");
+  M.querySelector("#kplus").onclick=run(()=>api(`/api/osloveni/${id}/kolo`,{method:"POST",body:{kolo:(o.kolo_pohovoru||0)+1}}),"Kolo upraveno");
+  M.querySelectorAll("[data-zpr]").forEach(b=>b.onclick=run(()=>api(`/api/zadani/${b.dataset.zpr}/zpracovat`,{method:"POST"}),"Zpracování spuštěno, výsledek bude za pár minut"));
+  M.querySelectorAll("[data-zad]").forEach(b=>b.onclick=run(()=>api(`/api/zpravy/${b.dataset.zad}/zadani`,{method:"POST"}),"Zadání předáno modelu ke zpracování"));
+  M.querySelectorAll("[data-tdel]").forEach(b=>b.onclick=run(()=>api(`/api/terminy/${b.dataset.tdel}`,{method:"DELETE"}),"Termín smazán"));
+  celyDen(M.querySelector("#dt-cd"),M.querySelector("#dt-kdy"));
+  M.querySelector("#dt-ok").onclick=run(async()=>{const z=M.querySelector("#dt-kdy").value;if(!z)throw new Error("Vyplňte datum");const typ=M.querySelector("#dt-typ").value;
+    await api("/api/terminy",{method:"POST",body:{osloveni_id:id,typ,nazev:M.querySelector("#dt-naz").value||TYPY[typ],zacatek:z,forma:M.querySelector("#dt-fm").value||null,...(/^https?:/.test(M.querySelector("#dt-mi").value)?{odkaz:M.querySelector("#dt-mi").value}:{misto:M.querySelector("#dt-mi").value||null})}})},"Termín přidán");
+  if(d.zadani.some(z=>z.stav==="bezi"||z.stav==="ceka")){clearTimeout(MD._poll);const tik=()=>{if(MD.hidden)return;const f=document.activeElement;if((f&&MD.contains(f)&&f.matches("input,select,textarea"))||["#dt-naz","#dt-kdy","#pozn","#cw-pokyn"].some(q=>MD.querySelector(q)?.value)){MD._poll=setTimeout(tik,20000);return}osloveniDetail(id)};MD._poll=setTimeout(tik,20000)}
+  M.querySelectorAll("[data-cwd]").forEach(b=>b.onclick=run(()=>api("/api/copywriter",{method:"POST",body:{druh:b.dataset.cwd,osloveni_id:id,pokyn:M.querySelector("#cw-pokyn").value}}),"Copywriter píše návrh, najdete ho v Návrzích"));
+  const fux=M.querySelector("#fu-x");if(fux)fux.onclick=run(()=>api(`/api/osloveni/${id}/follow-up`,{method:"POST",body:{datum:null}}),"Follow-up zrušen");
+  M.querySelector("#fu-ok").onclick=run(()=>api(`/api/osloveni/${id}/follow-up`,{method:"POST",body:{datum:M.querySelector("#fu").value||null}}),"Follow-up uložen");
+  M.querySelector("#st-ok").onclick=run(()=>api(`/api/osloveni/${id}/stav`,{method:"POST",body:{stav:M.querySelector("#st").value,text:M.querySelector("#pozn").value}}),"Stav uložen");
+  M.querySelectorAll("[data-ok]").forEach(b=>b.onclick=run(()=>api(`/api/zpravy/${b.dataset.ok}/potvrdit`,{method:"POST",body:{prijmout:true}}),"Stav změněn"));
+  M.querySelectorAll("[data-no]").forEach(b=>b.onclick=run(()=>api(`/api/zpravy/${b.dataset.no}/potvrdit`,{method:"POST",body:{prijmout:false}}),"Stav ponechán"))}
+
+const NSTAV={k_revizi:"K revizi",test:"Test odeslán",schvaleno:"Schváleno"};
+const DRUH={osloveni:"první oslovení",follow_up:"follow-up",odpoved:"odpověď",rozlouceni:"rozloučení"};
+const USTAV={ceka:"čeká",bezi:"copywriter píše…",hotovo:"hotovo",chyba:"chyba"};
+const odkaz=(u,t)=>u?`<a href="${esc(/^https?:/.test(u)?u:"https://"+u)}" target="_blank" rel="noopener">${esc(t)}</a>`:"";
+/* Hromadná akce po jednom návrhu: okno s průběhem, výsledek u každé firmy, zrušení mezi kroky. */
+const AKCE={test:{co:"Posílám testy na vaši testovací adresu",hotovo:"Testy odeslány",sloveso:"poslat test",pauza:1500},
+  odeslat:{co:"Odesílám firmám",hotovo:"Odesláno",sloveso:"odeslat",pauza:3000},zahodit:{co:"Zahazuji návrhy",hotovo:"Zahozeno",sloveso:"zahodit",pauza:0}};
+async function prubeh(akce,ids,L){if(!ids.length)return toast("Nejdřív zaškrtněte návrhy na kartách",true);
+  const A=AKCE[akce],jmeno=id=>(L.find(n=>n.id===id)||{}).nazev||"#"+id,bezAdresy=ids.filter(id=>!((L.find(n=>n.id===id)||{}).komu||"").includes("@"));
+  const W=document.createElement("div");W.className="prubeh";W.setAttribute("role","dialog");W.setAttribute("aria-modal","true");
+  W.innerHTML=`<div class="okno"><div class="hl"><b>${A.co[0].toUpperCase()+A.co.slice(1)}: ${ids.length} ${ids.length===1?"návrh":ids.length<5?"návrhy":"návrhů"}</b>
+    <div class="muted" id="p-stav" aria-live="polite">${akce==="odeslat"&&bezAdresy.length?`${bezAdresy.length} bez adresy se přeskočí. `:""}${akce==="odeslat"?"Mezi maily je pauza 3 s, ať je schránka nebere jako spam.":""}</div>
+    <div class="lista" id="p-lista"><i></i></div></div><ul id="p-sez"></ul>
+    <div class="pata"><span class="muted" id="p-cit">připraveno</span><button class="b" id="p-zrus">Zrušit</button><button class="b p" id="p-go">${akce==="zahodit"?"Zahodit":akce==="odeslat"?"Odeslat":"Poslat"} ${ids.length}</button></div></div>`;
+  document.body.appendChild(W);const $=q=>W.querySelector(q);let bezi=false,stop=false;
+  const zavrit=()=>{W.remove();show()};
+  $("#p-zrus").onclick=()=>{if(bezi){stop=true;$("#p-zrus").textContent="Zastavuji…";$("#p-zrus").disabled=true}else W.remove()};
+  $("#p-go").onclick=async()=>{bezi=true;$("#p-go").hidden=true;const sez=$("#p-sez"),vys=[];
+    for(let i=0;i<ids.length&&!stop;i++){const id=ids[i];$("#p-cit").textContent=`${i+1} / ${ids.length}`;$("#p-stav").textContent=`${A.co}: ${jmeno(id)}`;
+      const li=document.createElement("li");li.innerHTML=`<span class="st">…</span><span>${esc(jmeno(id))}<span class="proc"></span></span>`;sez.prepend(li);
+      let r;try{r=(await api("/api/navrhy/hromadne",{method:"POST",body:{ids:[id],akce}})).vysledky[0]}catch(e){r={id,ok:false,chyba:e.message}}
+      vys.push(r);li.className=r.ok?"ok":"ne";li.querySelector(".st").textContent=r.ok?"✓":"✕";if(!r.ok)li.querySelector(".proc").textContent=r.chyba;
+      const ch=vys.filter(x=>!x.ok).length;$("#p-lista i").style.width=((i+1)/ids.length*100)+"%";$("#p-lista").classList.toggle("chyby",ch>0);
+      if(r.ok){const k=document.querySelector(`.lead[data-n="${id}"]`);if(k)k.classList.add("pryc")}
+      // Pravidlo testu v kole: bez testu by selhaly všechny, tak to řekneme hned a nečekáme na zbytek.
+      if(!r.ok&&/testovací mail/.test(r.chyba||"")&&!vys.some(x=>x.ok)){stop=true;
+        $("#p-stav").innerHTML=`<b>Nejdřív pošlete test.</b> V tomto kole ještě neodešel testovací mail, proto nejde nic odeslat. Pošlete test vybraných, zkontrolujte ho ve své schránce a pak odešlete.`;break}
+      if(A.pauza&&i<ids.length-1&&!stop)await new Promise(ok=>setTimeout(ok,A.pauza))}
+    const ok=vys.filter(x=>x.ok).length,chyby=vys.filter(x=>!x.ok);bezi=false;
+    if(!/Nejdřív pošlete test/.test($("#p-stav").innerHTML))$("#p-stav").textContent=`${A.hotovo} ${ok} z ${ids.length}`+(chyby.length?`, ${chyby.length} se nepovedlo`:"")+(stop&&vys.length<ids.length?`, zbylých ${ids.length-vys.length} zrušeno`:"")+".";
+    $("#p-cit").textContent="hotovo";$("#p-zrus").hidden=true;
+    const z=document.createElement("button");z.className="b p";z.textContent="Zavřít";z.onclick=zavrit;$(".pata").appendChild(z);z.focus();
+    if(chyby.length&&/testovací mail/.test(chyby[0].chyba||"")&&!ok){const t=document.createElement("button");t.className="b";t.textContent="Poslat test vybraných";
+      t.onclick=()=>{W.remove();prubeh("test",ids,L)};$(".pata").insertBefore(t,z)}
+    try{await api("/api/notifikace/hromadne",{method:"POST",body:{akce,ok,celkem:ids.length,chyby:chyby.map(x=>jmeno(x.id)+": "+x.chyba)}})}catch(e){}
+    zvonek()}}
+
+let navrhFiltr="vse",navrhEdit=null;
+const skN=n=>n.skore!=null?n.skore:n.fit!=null?Math.max(1,Math.round(n.fit/10)):null;
+const skoreHtml=(x,odhad)=>x==null?"":`<span class="skore ${x>=7?"":x>=4?"str":"sl"} ${odhad?"odhad":""}" title="${odhad?"Odhad ze shody dávky, sumář model ještě nenapsal":"Shoda vašich dovedností s očekáváním firmy"}">${x}/10</span>`;
+const bodyN=t=>t?t.split(/;\s*|\n+/).map(x=>x.trim()).filter(Boolean):[];
+const maAdresu=n=>(n.komu||"").includes("@");
+const stavNavrhu=n=>!maAdresu(n)?'<span class="chip s-jednani">bez adresy</span>':`<span class="chip ${{test:"s-pohovor",schvaleno:"s-odeslano"}[n.stav]||""}">${esc(NSTAV[n.stav]||n.stav)}</span>`;
+const shodaHtml=n=>n.sedi||n.chybi&&n.sumar?`<div class="shoda">${bodyN(n.sedi).map(t=>`<div class="plus">${esc(t)}</div>`).join("")}${bodyN(n.sumar?n.chybi:"").map(t=>`<div class="minus">${esc(t)}</div>`).join("")}</div>`:"";
+const sumarHtml=n=>n.sumar?`<p class="sumar">${esc(n.sumar)}</p>`:`<p class="sumar muted">${n.skore===null&&n.chybi?esc(n.chybi):"Sumář firmy zatím připravuje model."}</p>`;
+const navrhSig=(L,U)=>JSON.stringify([L,U.map(u=>[u.id,u.stav,u.navrh_id,u.nahrazuje])]);
+let fuVse=false;
+const fuNavrh=(f,po)=>f.navrh==="k_revizi"?' · <b>návrh čeká na revizi</b>':f.navrh==="test"?' · <b>čeká na testovací mail</b>':f.navrh==="schvaleno"?' · návrh schválen, čeká na odeslání'
+  :["ceka","bezi"].includes(f.ukol)?" · copywriter právě píše návrh":f.ukol==="chyba"?' · <span class="chip s-zamitnuto">návrh se nepovedl</span>':po?" · bez návrhu":"";const dnesIso=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+async function navrhy(){
+  const [L,U]=await Promise.all([api("/api/navrhy"),api("/api/copywriter")]);
+  const S=[...L].sort((a,b)=>(skN(b)??-1)-(skN(a)??-1)||String(a.nazev).localeCompare(b.nazev,"cs"));
+  const F={vse:S,dobre:S.filter(n=>(skN(n)??0)>=7),bez:S.filter(n=>!maAdresu(n)),oprava:S.filter(n=>(n.upozorneni||[]).length)};const V=F[navrhFiltr]||S;
+  const bezi=U.filter(u=>["ceka","bezi"].includes(u.stav)),chyby=U.filter(u=>u.stav==="chyba"&&Date.now()-cas(u.vytvoreno+"Z")<2*864e5);
+  // Nové návrhy, které copywriter teprve píše (přegenerování má kartu svého starého návrhu).
+  const stavba=navrhFiltr==="vse"?bezi.filter(u=>!u.nahrazuje&&!L.some(n=>n.id===u.navrh_id)):[];
+  const karta=n=>{const p=!!n.pregeneruje;return `<article class="lead${p?" stavba":""}" data-id="${n.id}" ${p?'aria-busy="true"':""}>
+   <div class="hlava"><input type="checkbox" class="vyb" data-id="${n.id}" aria-label="Vybrat ${esc(n.nazev||"")}" ${p?'disabled title="Agent píše novou verzi, počkejte na ni"':""}>${logoF(n.nazev)}
+    <h3>${esc(n.nazev||n.ico||"")}${n.pozice?`<span class="pozice">${esc(n.pozice)}</span>`:""}</h3>${skoreHtml(skN(n),n.skore==null)}</div>
+   ${sumarHtml(n)}${shodaHtml(n)}${upozHtml(n,true)}
+   <div class="odkazy">${odkaz(n.web,"Web ↗")}${n.inzerat?odkaz(n.inzerat,"Inzerát ↗"):""}${odkaz(n.url_kariera,"Kariéra ↗")}${odkaz(n.formular_url,"Formulář ↗")}</div>
+   <div class="pata">${p?'<span class="stitek-stavba"><span class="tocka" aria-hidden="true"></span>Agent píše novou verzi</span>':stavNavrhu(n)}${n.druh&&n.druh!=="osloveni"?`<span class="chip">${DRUH[n.druh]}</span>`:""}<span class="adresa">${p?"":maAdresu(n)?esc(n.komu):"doplňte e-mail"}</span>
+    <span class="vpravo"><button class="b" data-ed="${n.id}">${p?"Zobrazit mail":"Upravit mail"}</button></span></div>
+  </article>`};
+  const kartaStavba=u=>`<article class="lead stavba" aria-busy="true">
+   <div class="hlava">${logoF(u.nazev||u.ico)}<h3>${esc(u.nazev||u.ico||"")}<span class="pozice">${esc(DRUH[u.druh]||u.druh)}</span></h3></div>
+   <p class="sumar muted">Copywriter návrh právě píše. Až ho dopíše, objeví se tu karta s mailem k revizi.</p>
+   <div class="pata"><span class="stitek-stavba"><span class="tocka" aria-hidden="true"></span>${u.stav==="ceka"?"Čeká ve frontě":"Agent píše návrh"}</span><span class="adresa">zadáno ${esc(dt(u.vytvoreno+"Z"))}</span></div>
+  </article>`;
+  M.innerHTML=ph("Návrhy k revizi",L.length?`${L.length} ${L.length<5?"návrhy":"návrhů"} prvního oslovení a odpovědí · seřazeno podle shody`:"",
+     L.length?`<div class="seg" role="group" aria-label="Filtr">${[["vse","Vše"],["dobre","7+"],["bez","Bez adresy"],["oprava","K opravě"]].filter(([k])=>k!=="oprava"||F.oprava.length||navrhFiltr==="oprava").map(([k,t])=>`<button class="${navrhFiltr===k?"on":""}" data-nf="${k}">${t}<i>${F[k].length}</i></button>`).join("")}</div><button class="b" id="h-vse">Vybrat vše</button>`:"")
+   +(chyby.length?`<div class="box"><h2>Copywriter <span class="muted" style="font-weight:400">${chyby.length} se nepovedlo</span></h2>${chyby.map(u=>`<div class="item"><div class="grow"><b>${esc(u.nazev||u.ico)}</b> <span class="chip">${DRUH[u.druh]||u.druh}</span> <span class="muted">${USTAV[u.stav]||u.stav} · ${esc(dt(u.vytvoreno+"Z"))}</span>${u.chyba?`<div class="muted oriz" title="${esc(u.chyba)}">${esc(u.chyba)}</div>`:""}</div></div>`).join("")}</div>`:"")
+   +`<div class="hrom" id="hrom" hidden><b id="h-pocet"></b><span class="muted">z ${L.length}</span><span class="sp"><button class="b" id="h-test">Poslat test</button><button class="b p" id="h-odeslat">Odeslat firmám</button><button class="b d" id="h-zahodit">Zahodit</button><button class="b" id="h-nic" aria-label="Zrušit výběr">✕</button></span></div>`
+   +(V.length||stavba.length?`<div class="leady">${stavba.map(kartaStavba).join("")}${V.map(karta).join("")}</div>`
+   :`<div class="box"><p class="empty">${L.length?"V tomhle filtru nic není.":"Žádné návrhy k revizi. Návrh mailu zadáte copywriterovi u firmy (Firmy) nebo v detailu leadu; po sběru je připraví dávka sama."}</p></div>`);
+  M.querySelectorAll(".lead").forEach((k,i)=>k.style.animationDelay=Math.min(i*35,500)+"ms");
+  M.querySelectorAll("[data-nf]").forEach(b=>b.onclick=()=>{navrhFiltr=b.dataset.nf;navrhy()});
+  M.querySelectorAll("[data-ed]").forEach(b=>b.onclick=()=>{const n=S.find(x=>x.id===+b.dataset.ed);if(n)navrhEditor(n,S,U)});
+  const vyb=()=>[...M.querySelectorAll(".vyb:checked")].map(x=>+x.dataset.id);
+  const pocitadlo=()=>{const n=vyb().length,h=M.querySelector("#hrom");h.hidden=!n;M.querySelector("#h-pocet").textContent=n===1?"1 vybraný":n<5?`${n} vybrané`:`${n} vybraných`};
+  M.querySelectorAll(".vyb").forEach(x=>x.onchange=pocitadlo);
+  const hv=M.querySelector("#h-vse");if(hv)hv.onclick=()=>{const v=[...M.querySelectorAll(".vyb:not(:disabled)")],all=v.every(x=>x.checked);v.forEach(x=>x.checked=!all);pocitadlo()};
+  M.querySelector("#h-nic").onclick=()=>{M.querySelectorAll(".vyb").forEach(x=>x.checked=false);pocitadlo()};
+  [["#h-test","test"],["#h-odeslat","odeslat"],["#h-zahodit","zahodit"]].forEach(([q,a])=>M.querySelector(q).onclick=()=>prubeh(a,vyb(),L));
+  // Otevřený popup po akci (act → show) překreslíme s čerstvými daty; odeslaný/zahozený návrh už v seznamu není.
+  navrhy._sig=navrhSig(L,U);
+  if(navrhEdit!=null){const n=S.find(x=>x.id===navrhEdit);if(n)navrhEditor(n,S,U);else zavri()}
+  else if(!MD.hidden&&MD.classList.contains("editor"))zavri()
+  clearTimeout(navrhy._t);const tik=()=>{if(tab!=="navrhy")return;const f=document.activeElement;
+    const pise=(f&&(M.contains(f)||MD.contains(f))&&f.matches("input,textarea,select"))||M.querySelector(".vyb:checked");
+    // Popup se překreslí jen tehdy, když v něm agent píše novou verzi; jinak by přepsal rozepsané úpravy.
+    const popup=navrhEdit!=null&&!MD.querySelector(".box.stavba");
+    if(pise||popup){navrhy._t=setTimeout(tik,30000);return}
+    // Překreslit jen při změně dat; celé překreslení jinak každých 30 s probliká stránkou.
+    Promise.all([api("/api/navrhy"),api("/api/copywriter")]).then(([l,u])=>{if(tab!=="navrhy")return;
+      if(navrhSig(l,u)===navrhy._sig){navrhy._t=setTimeout(tik,30000);return}show()}).catch(()=>{navrhy._t=setTimeout(tik,30000)})};
+  if(bezi.length||L.some(n=>n.pregeneruje))navrhy._t=setTimeout(tik,30000)}
+
+function upozHtml(n,kratce){const u=n.upozorneni||[];if(!u.length)return"";
+  return `<div class="upoz-list" role="status">${u.map(x=>`<div class="upoz ${x.uroven==="chyba"?"chyba":""}">${esc(kratce?x.text.split(". ")[0]+".":x.text)}</div>`).join("")}</div>`}
+function navrhEditor(n,S,U){
+  navrhEdit=n.id;
+  const i=S.indexOf(n),dalsi=S[i+1]||S[i-1]||null,x=skN(n),p=!!n.pregeneruje;
+  MD.classList.remove("drawer");MD.classList.add("editor");
+  MD.innerHTML=`<div class="box${p?" stavba":""}" role="dialog" aria-modal="true" aria-labelledby="ed-tit" data-n="${n.id}" ${p?'aria-busy="true"':""}>
+   <h2 class="ed-hl"><span class="tit">${logoF(n.nazev)}<span class="t"><span id="ed-tit">${esc(n.nazev||n.ico||"")}</span><small>${[n.pozice,n.druh&&n.druh!=="osloveni"?DRUH[n.druh]:"Oslovovací e-mail",n.kolo?"kolo "+n.kolo:""].filter(Boolean).map(esc).join(" · ")}</small></span></span>
+    <span class="bar">${skoreHtml(x,n.skore==null)}${p?'<span class="stitek-stavba"><span class="tocka" aria-hidden="true"></span>Agent píše novou verzi</span>':stavNavrhu(n)}
+     ${S.length>1?`<button class="b ikona" id="ed-pred" ${i?"":"disabled"} aria-label="Předchozí návrh">‹</button><span class="muted">${i+1} / ${S.length}</span><button class="b ikona" id="ed-dal" ${i<S.length-1?"":"disabled"} aria-label="Další návrh">›</button>`:""}
+     <button class="b ikona" id="ed-x" aria-label="Zavřít">✕</button></span></h2>
+   <div class="editor-str"><div class="ed-lev">
+     <div class="pole"><label class="muted" for="ed-komu">Komu</label><input type="text" class="komu" id="ed-komu" value="${esc(n.komu)}" placeholder="doplňte e-mail">
+      <label class="muted" for="ed-pred-pole">Předmět</label><input type="text" class="predmet" id="ed-pred-pole" value="${esc(n.predmet)}"></div>
+     ${upozHtml(n)}<textarea class="telo" aria-label="Text e-mailu">${esc(n.telo)}</textarea>
+     <div class="pregen">${p?`<span class="muted">Copywriter píše novou verzi, za pár minut nahradí tuto. Okno se samo obnoví.</span>`:
+      `<input type="text" class="pokyn" placeholder="Co změnit (volitelně): kratší, víc o AI, tykat…" aria-label="Pokyn pro novou verzi"><button class="b" data-a="pregenerovat">↻ Přegenerovat</button>`}</div>
+     <div class="bar" style="border-top:1px solid var(--line);padding-top:14px"><button class="b" data-a="ulozit">Uložit</button><button class="b" data-a="test">Poslat test</button>
+      <button class="b" data-a="schvalit">Schválit</button><button class="b p" data-a="odeslat" ${n.stav!=="schvaleno"||p?`disabled title="${p?"Počkejte na novou verzi":"Nejdřív návrh schvalte"}"`:""}>Odeslat firmě</button>
+      <button class="b d" data-a="zahodit" style="margin-left:auto">Zahodit</button></div>
+     <span class="muted">${n.druh&&n.druh!=="osloveni"?"Odejde jako odpověď ve vlákně leadu, bez CV.":"CV jde v příloze."} Odeslat jde jen schválený návrh; v kole musí předtím odejít aspoň jeden test.</span></div>
+    <div class="ed-prava">
+     <div><h3>Proč tahle firma</h3><div class="lead" style="border:0;padding:0;box-shadow:none;animation:none;background:none">${sumarHtml(n)}${shodaHtml(n)}</div></div>
+     <div><h3>Zdroje</h3><dl class="dl">${n.inzerat?`<dt>Inzerát</dt><dd>${odkaz(n.inzerat,(n.pozice||"inzerát")+" ↗")}${n.portal?` <span class="chip" style="margin-left:4px">${esc(n.portal)}</span>`:""}</dd>`:""}
+      ${n.url_kariera?`<dt>Kariéra</dt><dd>${odkaz(n.url_kariera,n.url_kariera.replace(/^https?:\/\/(www\.)?/,"")+" ↗")}</dd>`:""}
+      ${n.web?`<dt>Web</dt><dd>${odkaz(n.web,n.web.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,"")+" ↗")}</dd>`:""}
+      ${n.formular_url?`<dt>Formulář</dt><dd>${odkaz(n.formular_url,"kontaktní formulář ↗")}</dd>`:""}</dl></div>
+     <div><button class="b" data-fd="${esc(n.ico)}">Detail firmy a historie</button></div>
+    </div></div></div>`;
+  const otevren=MD.hidden;MD.hidden=false;document.body.style.overflow="hidden";if(otevren)MD.scrollTop=0;
+  const box=MD.querySelector("[data-n]"),id=n.id,jdi=m=>{MD.scrollTop=0;navrhEditor(m,S,U)};
+  MD.querySelector("#ed-x").onclick=zavri;
+  const pr=MD.querySelector("#ed-pred"),dl=MD.querySelector("#ed-dal");
+  if(pr)pr.onclick=()=>jdi(S[i-1]);if(dl)dl.onclick=()=>jdi(S[i+1]);
+  MD.querySelectorAll("[data-fd]").forEach(b=>b.onclick=()=>{navrhEdit=null;firmaDetail(b.dataset.fd)});
+  if(otevren)setTimeout(()=>box.querySelector(".telo").focus({preventScroll:true}),0);
+  box.querySelectorAll("[data-a]").forEach(b=>b.onclick=act(async()=>{const a=b.dataset.a;
+    if(a==="pregenerovat")return api(`/api/navrhy/${id}/pregenerovat`,{method:"POST",body:{pokyn:box.querySelector(".pokyn").value}});
+    if(a==="ulozit")return api("/api/navrhy/"+id,{method:"PUT",body:{komu:box.querySelector(".komu").value,predmet:box.querySelector(".predmet").value,telo:box.querySelector(".telo").value}});
+    if((a==="odeslat"||a==="zahodit")&&!b.dataset.sure){b.dataset.sure=1;b.textContent=a==="odeslat"?"Opravdu odeslat?":"Opravdu zahodit?";throw new Error("Klikněte znovu pro potvrzení")}
+    await api(`/api/navrhy/${id}/${a}`,{method:"POST"});
+    if(a==="odeslat"||a==="zahodit")navrhEdit=dalsi?dalsi.id:null},
+   ({pregenerovat:"Copywriter píše novou verzi; stará zůstane, dokud nová nedorazí",ulozit:"Uloženo, návrh čeká na nové schválení",test:"Test odeslán na testovací adresu",schvalit:"Schváleno, teď ho můžete odeslat",odeslat:"Odesláno firmě",zahodit:"Zahozeno"})[b.dataset.a]))}
+
+async function profil(){
+  const P=await api("/api/profil");
+  M.innerHTML=ph("Profil a životopis","Z profilu čerpá copywriter při psaní mailů i model při hodnocení shody.")+`<div class="box"><div class="detail">
+   <div class="bar"><input type="file" id="cv-file" accept="application/pdf"><button class="b" id="cv-up">Nahrát PDF</button><span class="muted">${P.cv_soubor?"Aktuální CV: "+esc(P.cv_soubor)+". ":"Životopis zatím není nahraný. "}Text se vytáhne do pole Životopis; nejnovější PDF jde jako příloha k prvnímu oslovení.</span></div>
+   <label for="pr-profil"><b>Profil a preference</b></label><textarea id="pr-profil" style="min-height:200px">${esc(P.profil)}</textarea>
+   <label for="pr-cv"><b>Životopis</b> <span class="muted">text z PDF, můžete upravit</span></label><textarea id="pr-cv" style="min-height:320px">${esc(P.cv_text)}</textarea>
+   <div class="bar"><button class="b p" id="pr-ok">Uložit profil</button></div></div></div>`;
+  M.querySelector("#cv-up").onclick=act(async()=>{const f=M.querySelector("#cv-file").files[0];if(!f)throw new Error("Vyberte PDF");
+    const r=await fetch("/api/profil/cv?jmeno="+encodeURIComponent(f.name),{method:"POST",headers:{"Authorization":"Bearer "+token,"Content-Type":"application/pdf"},body:f});
+    const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.detail||("Chyba "+r.status))},"Životopis nahrán");
+  M.querySelector("#pr-ok").onclick=act(()=>api("/api/profil",{method:"PUT",body:{profil:M.querySelector("#pr-profil").value,cv_text:M.querySelector("#pr-cv").value}}),"Profil uložen")}
+
+const DAVKA={sber:"čeká na sběr",hodnoceni:"počítá shodu",kontakty:"hledá e-maily",navrhy:"píše návrhy",hotovo:"hotovo, k revizi",chyba:"chyba"};
+const ULOHA={ceka:"čeká",bezi:"běží",hotovo:"hotovo",chyba:"chyba",zruseno:"zrušeno"};
+async function sber(){
+  const d=await api("/api/sber");
+  M.innerHTML=ph("Sběr a úlohy","Sběr inzerátů z portálů a firem z ARES podle Nastavení → Hledání, dávka po sběru a fronta úloh.")+`
+  <div class="box"><h2>Sběr <span class="bar"><label class="muted" title="Návrhy připraví copywriter firmám s touto a vyšší shodou">práh shody <input type="number" id="prah" value="${d.davka?d.davka.prah:75}" min="0" max="100" style="width:60px"> %</label><button class="b p" id="sber">Spustit sběr firem</button><button class="b" id="obnov">Obnovit</button></span></h2>
+   ${d.davka?`<div class="item"><span class="chip ${d.davka.stav==="hotovo"?"s-odeslano":d.davka.stav==="chyba"?"s-zamitnuto":"s-odpoved"}">${esc(DAVKA[d.davka.stav]||d.davka.stav)}</span><div class="grow"><b>Dávka po sběru</b> · ${dt(d.davka.vytvoreno+"Z")}<div class="muted">firem k posouzení ${d.davka.firem}, ohodnoceno ${d.davka.ohodnoceno}, nad prahem ${d.davka.prah} %: ${d.davka.nad_prahem}, návrhy hotové ${d.davka.navrhy.hotovo||0}, čekají ${(d.davka.navrhy.bezi||0)+(d.davka.navrhy.ceka||0)}${d.davka.navrhy.chyba?", chyba "+d.davka.navrhy.chyba:""}${d.davka.poznamka?" · "+esc(d.davka.poznamka):""}${d.davka.ceka_na?`<div style="color:var(--warn)">${esc(d.davka.ceka_na)}</div>`:""}</div></div></div>`:'<p class="empty">Zatím žádná dávka.</p>'}</div>
+  <div class="box"><h2>Úlohy</h2>${d.ulohy.map(u=>`<div class="item"><span class="chip ${u.stav==="hotovo"?"s-odeslano":["chyba","zruseno"].includes(u.stav)?"s-zamitnuto":"s-odpoved"}">${esc(ULOHA[u.stav]||u.stav)}</span>
+    <div class="grow"><b>${esc(u.popis)}</b> · ${dt(u.vytvoreno+"Z")}${u.chyba?`<div class="muted">${esc(u.chyba)}</div>`:""}${u.vystup?`<details><summary class="muted">výstup</summary><pre>${esc(u.vystup)}</pre></details>`:""}</div>
+    ${["ceka","bezi"].includes(u.stav)?`<button class="b d" data-z="${u.id}">Zrušit</button>`:""}</div>`).join("")||'<p class="empty">Žádné úlohy.</p>'}</div>
+  <div class="box"><h2>Skillsety</h2><p class="muted">Role, které aplikace plní. Prompt jde upravit kopií SKILL.md ve složce dat (skillsety/&lt;jméno&gt;/SKILL.md), model v Nastavení → Modely.</p>
+   ${d.skillsety.map(s=>`<div class="item"><div class="grow"><b>${esc(s.jmeno)}</b>${s.vlastni?' <span class="chip s-odpoved">vlastní prompt</span>':""}<div class="muted">${esc(s.popis)}</div></div>${s.model?`<span class="muted">model: ${s.pouziva?esc(s.pouziva):"není nastavený"}</span>`:""}</div>`).join("")}</div>`;
+  M.querySelector("#sber").onclick=act(()=>api("/api/sber",{method:"POST",body:{prah:+M.querySelector("#prah").value}}),"Sběr zařazen. Po něm se spočítá shoda, dohledají kontakty a copywriter připraví návrhy.");
+  M.querySelector("#obnov").onclick=()=>sber();
+  M.querySelectorAll("[data-z]").forEach(b=>b.onclick=act(()=>api(`/api/ulohy/${b.dataset.z}/zrusit`,{method:"POST"}),"Úloha zrušena"))}
+
+window.addEventListener("hashchange",()=>{tab=location.hash.slice(1)||"prehled";show()});
+show();
+</script>
+</body>
+</html>
